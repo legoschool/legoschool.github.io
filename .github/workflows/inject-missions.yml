@@ -1,0 +1,53 @@
+name: Inject coding missions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - missions.js
+
+permissions:
+  contents: write
+
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add mission assets to index
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          p = Path('index.html')
+          html = p.read_text(encoding='utf-8')
+
+          css = '<link rel="stylesheet" href="missions.css?v=1">'
+          script = '<script src="missions.js?v=1"></script>'
+          mount = '<div class="wrap missionMount" id="missionMount"></div>'
+
+          if css not in html:
+              html = html.replace('</head>', css + '\n</head>', 1)
+
+          if 'id="missionMount"' not in html:
+              start = html.find('<section id="playground">')
+              end = html.find('</section>', start)
+              if start == -1 or end == -1:
+                  raise SystemExit('playground section not found')
+              html = html[:end] + mount + '\n' + html[end:]
+
+          if script not in html:
+              html = html.replace('</body>', script + '\n</body>', 1)
+
+          p.write_text(html, encoding='utf-8')
+          PY
+      - name: Commit injected mission UI
+        run: |
+          if git diff --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Integrate coding missions into playground"
+          git push

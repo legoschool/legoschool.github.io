@@ -1080,6 +1080,30 @@ img{max-width:100%}
 .apform label>input:not([type=checkbox]),.apform label>select,.apform label>textarea{display:block;margin-top:6px}
 .apform .ap-ch label{display:inline-flex}.apform .ap-agree summary label{display:inline-flex}
 .ap-pt li,.rd-next li,.opsteps p{text-wrap:balance}
+/* 홍보 자산 */
+.own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:40px}
+.own-l,.own-r{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:28px 30px}
+.own h3{margin:0 0 16px;font-size:21px;letter-spacing:-.03em}.own-r h3+.own-k{margin-top:0}.own-r h3:not(:first-child){margin-top:26px}
+.own-ch{list-style:none;margin:0;padding:0}
+.own-ch li{padding:14px 0;border-top:1px solid var(--rule)}.own-ch li:first-child{border-top:0;padding-top:0}
+.own-ch b{display:block;font-size:17.5px;margin-bottom:3px}.own-ch span{display:block;font-size:15.5px;line-height:1.6;color:var(--ink2);text-wrap:pretty}
+.own-k{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.own-k div{padding:16px 18px;border-left:1px solid var(--rule)}.own-k div:first-child{border-left:0}
+.own-k b{display:block;font-size:32px;letter-spacing:-.03em;color:#c0392b;line-height:1.2}.own-k span{font-size:15px;color:var(--ink2)}
+.own-n{margin:8px 0 0;font-size:13.5px;color:#7a8597}
+.own-st{list-style:none;counter-reset:ow;margin:0;padding:0}
+.own-st li{counter-increment:ow;position:relative;padding:0 0 14px 40px;font-size:15.5px;line-height:1.6;color:var(--ink2);text-wrap:pretty}
+.own-st li::before{content:counter(ow);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#edca91;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.own-st b{display:block;color:var(--ink);font-size:17px}
+.own-cost{margin:26px 0 0;padding:20px 24px;background:#fff;border-left:4px solid var(--bronze);border-radius:0 14px 14px 0;font-size:16.5px;line-height:1.7;text-wrap:pretty}
+.own-t{margin-top:36px;padding:10px 20px}.own-t td.warn{color:#b03a2e;font-weight:700}
+.own-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.opsteps.mini{grid-template-columns:1fr;margin:0;gap:10px}.opsteps.mini li{padding:16px 18px}.opsteps.mini b{font-size:18px}.opsteps.mini p{font-size:15px}
+.own-list{margin:0 0 18px;padding-left:20px}.own-list li{font-size:15.5px;line-height:1.6;margin-bottom:8px;color:var(--ink2);text-wrap:pretty}
+@media (max-width:900px){.own,.own-g{grid-template-columns:1fr}.own-t{overflow-x:auto}.own-k b{font-size:26px}}
+.sthumb:after{background:linear-gradient(0deg,#000 0%,#000e 24%,#0000 52%)}
+@media (min-width:1101px) and (max-width:1480px){.plinks{gap:16px}.plinks a{font-size:15.5px}.plinks a.staff{margin-left:0}.phome,.pcta{padding:10px 16px;font-size:15px}}
+.phead h2{text-wrap:balance}.own-k span{white-space:nowrap}@media (max-width:600px){.own-l,.own-r{padding:22px 20px}.own-k div{padding:14px 12px}.own-k span{font-size:14px}}
 
 .glead{font-size:21px!important;color:var(--ink)!important;margin:0 0 30px;max-width:860px;text-wrap:pretty}
 
@@ -1131,7 +1155,7 @@ img{max-width:100%}
 
 <header class="ptop staffbar" id="ptop">
   <a class="pbrand" href="../../">MIRAE F.M.C<span>직원용 업무 안내</span></a>
-  <nav class="plinks" aria-label="쪽 안 이동"><a href="#leads">접수 내역</a><a href="#ops">업무 순서</a><a href="#gfa">네이버 GFA</a><a href="#prep">준비 목록</a><a href="#films">업무 영상</a><a href="#guide">화면 안내</a></nav>
+  <nav class="plinks" aria-label="쪽 안 이동"><a href="#leads">접수 내역</a><a href="#ops">업무 순서</a><a href="#gfa">네이버 GFA</a><a href="#asset">자산형 관리</a><a href="#prep">준비 목록</a><a href="#films">업무 영상</a><a href="#guide">화면 안내</a></nav>
   <a class="phome" href="../">고객 안내 쪽</a>
 </header>
 
@@ -1178,6 +1202,36 @@ img{max-width:100%}
   <p class="gsrc">확인 상태: 플랫폼 통합(2026. 3.)과 네이버애즈 이름 변경(2026. 11.)은 네이버 보도자료, 전환 추적은 네이버 공식 설치 안내(2026. 6. 판)로 확인했습니다. 권한 이름, 소재 크기, 반려 사유, 학습 기준은 대행사 자료에서 확인한 내용이므로 첫 집행 전에 네이버애즈 화면에서 다시 봅니다. 분양 필수 기재 사항은 공정거래위원회 통합공고 기준입니다. 비공식 대행 의심 문의는 네이버 광고 고객센터 1588-5896.</p>
 </div></section>
 
+<section class="psec" id="asset"><div class="pwrap">
+  <div class="phead"><p class="kick">OWNED MEDIA</p><h2>자산형 관리 업무</h2><p class="sub">광고주가 1년, 3년 계속 쓸 수 있도록 계정은 광고주 명의로 만들고, 매달 만든 결과물을 광고주 계정과 보관함에 쌓습니다. 광고주는 적은 월 관리비로 홍보를 계속하고, 회사는 해마다 계약을 갱신하는 고객을 얻습니다.</p></div>
+  <div class="pcol own-t"><table class="ptab"><thead><tr><th>채널</th><th>명의</th><th>회사가 작업하는 방법</th><th>확인 상태</th></tr></thead><tbody>
+    <tr><td>구글 계정</td><td>광고주</td><td>보관함 폴더를 회사 구글 계정에 편집자로 공유</td><td>구글 기본 기능</td></tr>
+    <tr><td>유튜브 채널</td><td>광고주 구글 계정</td><td>유튜브 스튜디오 설정, 권한에서 회사 계정을 관리자나 편집자로 초대</td><td>첫 고객 전 화면 확인</td></tr>
+    <tr><td>구글 비즈니스 프로필</td><td>광고주</td><td>소유자가 회사 계정을 관리자로 초대</td><td>구글 고객센터 안내 확인</td></tr>
+    <tr><td>인스타그램, 페이스북</td><td>광고주 포트폴리오</td><td>메타 파트너 연결(업무 화면 g5)</td><td>확인함</td></tr>
+    <tr><td>네이버 스마트플레이스</td><td>광고주</td><td>매니저 초대 기능 여부 확인 전까지는 원고와 사진을 준비해 광고주와 함께 등록</td><td class="warn">확인 필요</td></tr>
+    <tr><td>네이버 블로그</td><td>광고주</td><td>공동 운영 기능을 확인하지 못함. 원고, 사진, 영상을 준비해 광고주 휴대폰에서 함께 발행하거나 예약 발행</td><td class="warn">확인 필요</td></tr>
+  </tbody></table></div>
+  <div class="prep-grid own-g">
+    <div class="pcol"><h3>매달 하는 일</h3><ol class="opsteps mini">
+      <li><b>원고와 촬영</b><p>블로그 글 4편, 숏폼 2편 기준. 가게 사진은 방문해 찍거나 광고주가 휴대폰으로 보낸 것을 고릅니다.</p></li>
+      <li><b>발행</b><p>관리자 권한이 있는 채널은 회사가 올리고, 없는 채널은 광고주와 함께 올립니다.</p></li>
+      <li><b>보관함 정리</b><p>광고주 드라이브 「미래에프엠씨_홍보자산」 아래 월 폴더(2026-12)에 영상, 사진, 블로그 원고, 보고서를 넣습니다.</p></li>
+      <li><b>월간 보고</b><p>광고비를 쓴 달은 광고 성과, 쉬는 달은 블로그 조회와 채널 구독 변화를 적습니다.</p></li>
+    </ol></div>
+    <div class="pcol"><h3>계약서에 넣을 것</h3><ul class="own-list">
+      <li>결과물 원본 파일 제공과 광고주 이용 권리(저작권 양도인지 이용 허락인지는 법무 검토 후 확정)</li>
+      <li>AI로 만든 장면과 음성이 들어간다는 고지</li>
+      <li>계약 종료 시 회사 관리자 권한 삭제 절차와 기한</li>
+      <li>요금 구성: 개설 패키지(1회), 월 관리비(정액), 광고 대행 수수료(광고를 집행한 달만). 금액은 견적 확인</li>
+    </ul>
+    <h3>하지 않는 것</h3><ul class="own-list">
+      <li>회사나 직원 명의로 계정을 만들어 광고주에게 넘기기. 네이버 약관이 금지하는 아이디 양도에 해당할 수 있습니다(가입 약관 재확인 필요).</li>
+      <li>광고주 비밀번호를 받아 적어 두거나 메신저로 주고받기</li>
+    </ul></div>
+  </div>
+</div></section>
+
 <section class="psec soft" id="prep"><div class="pwrap">
   <div class="phead lt"><p class="kick">INTERNAL CHECKLIST</p><h2>내부 준비 목록</h2><p class="sub">사업계획서(2026. 12.)의 「회사가 갖출 것」과 도구 예산을 옮겼습니다. 표시한 항목은 이 컴퓨터 브라우저에 저장되며, 오른쪽 아래 「내부 준비」 단추에서 진행 정도를 봅니다.</p></div>
   <div class="prep-grid">
@@ -1220,7 +1274,7 @@ img{max-width:100%}
     </tbody></table>
     <div class="pfund">
       <div><span>AI 도구</span><b>월 549,262원</b><small>1~3개월 월 결제로 써 보고 4개월째부터 연 결제</small></div>
-      <div><span>A형 광고비 운전자금</span><b>1,350만 원</b><small>고객 3곳이 각 월 300만 원일 때, 광고비 상한 합계 × 1.5개월</small></div>
+      <div><span>A형 광고비 운용자금</span><b>1,350만 원</b><small>고객 3곳이 각 월 300만 원일 때, 광고비 상한 합계 × 1.5개월</small></div>
       <div><span>기초 작업 비용</span><b>견적 확인</b><small>전화 추적 번호, 계약서 검토(세무사·법무), 첫 사례 광고비는 결제 전 견적을 받아 여기에 적습니다</small></div>
     </div>
     <p class="pmini">금액은 2026년 12월 10일 사업계획서 기준이며 결제 전에 각 도구 요금 화면에서 다시 확인합니다. 지금 사이트의 샘플 영상은 유료 음성 없이 Windows 합성 음성으로 만들었습니다. 고객 납품용은 타입캐스트 비즈니스로 만듭니다. 결정 전 확인할 곳: 세무사(세금계산서, 부가세), 네이버 광고 1588-5896(가상계좌 대납 입금), 부산 강서세무서(광고대행업 업종 코드).</p>
@@ -1585,7 +1639,7 @@ img{max-width:100%}
 <button type="button" class="prepfab" id="prepFab" aria-expanded="false" aria-controls="prepPop">내부 준비 <b id="prepCnt">0/12</b></button>
 <div class="preppop" id="prepPop" hidden>
   <p class="pp-t">내부 준비 요약</p>
-  <dl><div><dt>준비 목록</dt><dd id="prepCnt2">0/12 완료</dd></div><div><dt>계정</dt><dd>회사 4종 + 직원별 2개</dd></div><div><dt>AI 도구</dt><dd>월 549,262원</dd></div><div><dt>연 결제(예비비 포함)</dt><dd>6,828,479원</dd></div><div><dt>A형 운전자금</dt><dd>1,350만 원</dd></div></dl>
+  <dl><div><dt>준비 목록</dt><dd id="prepCnt2">0/12 완료</dd></div><div><dt>계정</dt><dd>회사 4종 + 직원별 2개</dd></div><div><dt>AI 도구</dt><dd>월 549,262원</dd></div><div><dt>연 결제(예비비 포함)</dt><dd>6,828,479원</dd></div><div><dt>A형 운용자금</dt><dd>1,350만 원</dd></div></dl>
   <p class="pp-n" id="prepNext"></p>
   <a href="#prep">준비 목록 전체</a>
 </div>
@@ -1795,7 +1849,7 @@ tabs.forEach(b=>b.onclick=()=>{ tabs.forEach(x=>{x.classList.toggle('on',x===b);
 ================================================================= -->
 <script type="application/json" id="brick-stack">
 [
-  {"v": 1, "by": "이운희", "at": "진해신항초등학교", "share": "유튜브 레고학교 youtube.com/@legoschool6076 · schoolemotion20", "did": "미래에프엠씨 사이트 광고 계정 연결 절차 쪽(대외용)과 직원용 업무 안내 쪽(사진 첫 장면, 진행 순서, 제작 영상 26편 미리보기, 절차 영상 4편, 운영 방식, 자주 묻는 질문)과 첫 화면 절차 구역", "date": "2026-12-10"}
+  {"v": 1, "by": "이운희", "at": "진해신항초등학교", "share": "유튜브 레고학교 youtube.com/@legoschool6076 · schoolemotion20", "did": "미래에프엠씨 사이트 광고 계정 연결 절차 쪽(대외용)과 직원용 업무 안내 쪽(사진 첫 장면, 진행 순서, 제작 영상 32편 미리보기, 절차 영상 4편, 운영 방식, 홍보 자산, 자주 묻는 질문)과 첫 화면 절차 구역", "date": "2026-12-10"}
 ]
 </script>
 <i class="lg-brick" data-by="레고학교 이운희 · 진해신항초등학교" data-share="youtube.com/@legoschool6076 · schoolemotion20" aria-hidden="true" hidden></i>

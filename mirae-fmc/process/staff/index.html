@@ -1105,12 +1105,70 @@ img{max-width:100%}
 .sthumb:after{background:linear-gradient(0deg,#000 0%,#000e 24%,#0000 52%)}
 @media (min-width:1101px) and (max-width:1480px){.plinks{gap:16px}.plinks a{font-size:15.5px}.plinks a.staff{margin-left:0}.phome,.pcta{padding:10px 16px;font-size:15px}}
 .phead h2{text-wrap:balance}.own-k span{white-space:nowrap}@media (max-width:600px){.own-l,.own-r{padding:22px 20px}.own-k div{padding:14px 12px}.own-k span{font-size:14px}}
+/* 직원용 쪽만: 단계 선택과 큰 글씨 */
+.stf{font-size:21px}
+.stf .staffbar .pbrand span{font-size:18px}.stf .plinks a{font-size:20px!important}.stf .phome{font-size:18px}
+.stf .shero{padding:26px 0 80px}.stf .shero h1{font-size:clamp(36px,3.6vw,50px)}.stf .shero .lead{font-size:24px;line-height:1.6;margin-top:6px;max-width:none}
+.wk-sec{margin-top:-60px;padding-bottom:90px;position:relative}
+.wk{display:grid;grid-template-columns:330px minmax(0,1fr);background:#fff;border-radius:24px;box-shadow:0 24px 60px -34px #132338cc;border:1px solid var(--rule);overflow:hidden}
+.wk-tabs{background:#f1efe6;padding:16px;display:flex;flex-direction:column;gap:6px}
+.wk-tab{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:11px 16px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.wk-tab i{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #c9cdbd;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:21px}
+.wk-tab b{display:block;font-size:22px;line-height:1.3;letter-spacing:-.03em}.wk-tab small{display:block;font-size:17px;line-height:1.35;color:var(--ink2)}
+.wk-tab:hover{background:#fff}.wk-tab.on{background:#1d2a1f;color:#fff}.wk-tab.on small{color:#cfdcc6}.wk-tab.on i{background:#c8e6a0;border-color:#c8e6a0;color:#1d2a1f}
+.wk-tab:focus-visible,.wk-go:focus-visible{outline:3px solid #d9a95c;outline-offset:2px}
+.wk-body{padding:28px 40px 38px}
+.wk-when{margin:0;font-size:20px;font-weight:700;color:#4f7a2c}.wk-p h3{margin:2px 0 6px;font-size:40px;line-height:1.25;letter-spacing:-.04em}
+.wk-lead{margin:0 0 16px;font-size:23px;line-height:1.55;color:var(--ink);text-wrap:pretty}
+.wk-p ol{list-style:none;margin:0;padding:0;counter-reset:w}
+.wk-p li{counter-increment:w;position:relative;padding:20px 0 20px 62px;border-top:1px solid var(--rule)}
+.wk-p li:before{content:counter(w);position:absolute;left:0;top:18px;width:42px;height:42px;border-radius:12px;background:#eef4e6;color:#3d6320;font-weight:800;font-size:22px;display:grid;place-items:center}
+.wk-p label{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;gap:16px;cursor:pointer}
+.wk-p label b{font-size:26px;line-height:1.4;letter-spacing:-.03em}.wk-p input{flex:none;width:32px;height:32px;accent-color:#4f7a2c;cursor:pointer}
+.wk-p li p{margin:4px 48px 0 0;font-size:21px;line-height:1.6;color:var(--ink2);text-wrap:pretty}.wk-p li p b{color:var(--ink)}
+.wk-p li:has(input:checked) label b{color:#7a8597}.wk-p li:has(input:checked):before{content:"✓";background:#4f7a2c;color:#fff}
+.wk-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.wk-go{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:12px;background:#1d2a1f;color:#fff;font-size:20px;font-weight:700;text-decoration:none}.wk-go:hover{background:#3d6320}
+.wk-done{margin:8px 0 26px;padding:20px 24px;border-radius:14px;background:#fdf6e9;font-size:21px;line-height:1.55;text-wrap:pretty}.wk-done b{display:block;color:var(--bronze);font-size:19px}
+.wk-next{border-color:var(--bronze)!important}.wk-p.ok .wk-next{background:#4f7a2c;color:#fff;border-color:#4f7a2c!important}
+.wk-rule{margin-top:28px;padding:26px 32px;border-radius:20px;background:#fff8f5;border:1px solid #e8b9a8}.wk-rule h3{margin:0 0 8px;font-size:24px}.wk-rule ul{margin:0;padding-left:26px;font-size:21px;line-height:1.75}
+.stf .psec{padding:84px 0}.stf .phead{margin-bottom:34px;max-width:none}.stf .phead h2{font-size:clamp(32px,3.2vw,44px)}.stf .phead .sub{font-size:22px;margin-top:10px}
+.stf .lkey{margin:0 0 20px}.stf .lkey input{font-size:21px;width:320px;min-height:60px;box-sizing:border-box}.stf .lkey .btn{font-size:20px;min-height:60px}.stf #lkMsg{font-size:20px}.stf .lnote{font-size:19px}
+.stf .ltable{font-size:19px;min-width:1240px}.stf .ltable th{font-size:18px}.stf .ltable small{font-size:17px}.stf .ltable select,.stf .ltable input{font-size:18px;width:160px;padding:9px 10px}
+.stf .gtabs button{font-size:20px;padding:17px 24px}.stf .gpanel{padding:40px 42px}.stf .gpanel h3{font-size:30px}.stf .glead,.stf .gpanel .sub,.stf .gpanel>p,.stf .gpanel .note{font-size:21px!important}
+.stf .gpanel .cap,.stf .gpanel .cap p,.stf .gpanel .cap>div,.stf .gpanel .cap .path{font-size:20px!important;line-height:1.6}.stf .gpanel .cap b{font-size:24px}.stf .gpanel .cap .num{font-size:18px}
+.stf .gpanel .sl-tabs button,.stf .gpanel .sl-tabs button b{font-size:19px}.stf .gpanel .who-tag{font-size:17px}.stf .gpanel .sl-ctl button{font-size:19px;min-height:48px;padding:0 20px}.stf .gpanel .sl-ctl .cnt,.stf .gpanel .sl-ctl .cnt small{font-size:19px}
+.stf .gpanel .rg li,.stf .gpanel .sl-text p,.stf .gpanel .sl-text li,.stf .gpanel .ac .bd,.stf .gpanel .box p,.stf .gpanel .check li{font-size:20px}.stf .gpanel .rg .k{font-size:18px}.stf .gpanel .rg h4{font-size:24px}
+.stf .gpanel td,.stf .gpanel th{font-size:inherit}
+.stf .fmeta,.stf .fmeta b,.stf .fbadge,.stf .fprev,.stf .fdur{font-size:18px}.stf .fbody h3{font-size:25px}.stf .fsteps button span{font-size:19px}.stf .fsteps button span b{font-size:17px}
+.stf .fm-side ol button,.stf .fm-side ol span{font-size:19px}.stf .fm-who,.stf .fm-desc{font-size:18px}
+.ref{background:#fff;border:1px solid var(--rule);border-radius:20px;margin-bottom:16px;scroll-margin-top:96px}
+.ref summary{list-style:none;cursor:pointer;padding:26px 84px 26px 30px;position:relative}.ref summary::-webkit-details-marker{display:none}
+.ref summary b{display:block;font-size:27px;letter-spacing:-.03em}.ref summary span{display:block;margin-top:2px;font-size:20px;color:var(--ink2);line-height:1.5}
+.ref summary:after{content:"";position:absolute;right:36px;top:42px;width:16px;height:16px;border-right:4px solid var(--bronze);border-bottom:4px solid var(--bronze);transform:rotate(45deg);transition:.2s}.ref[open] summary:after{transform:rotate(225deg);top:50px}
+.ref-in{padding:8px 30px 34px;border-top:1px solid var(--rule)}.ref-in .phead{margin:22px 0 0}.ref-in .gfa-grid,.ref-in .prep-grid{margin-top:26px}
+.stf .gcard h3,.stf .pcol h3,.stf .pcost h3{font-size:25px}.stf .gcard p{font-size:20px;line-height:1.65}.stf .gsrc,.stf .pmini{font-size:18px}
+.stf .ptab{font-size:19px}.stf .ptab th{font-size:18px}.stf .own-t{overflow-x:auto}.stf .own-t .ptab{min-width:820px}.stf .own-list li,.stf .pchk label{font-size:20px}.stf .pchk input{width:26px;height:26px}
+.stf .opsteps.mini b{font-size:22px}.stf .opsteps.mini p{font-size:20px}.stf .opsteps li::before{font-size:18px}
+.stf .prep-grid{grid-template-columns:minmax(0,1fr)}.stf .pfund span{font-size:19px}.stf .pfund small{font-size:18px}.stf .pfund b{font-size:27px}.stf .pcost{overflow-x:auto}.stf .pcost .ptab{min-width:900px}
+.stf .prepfab{font-size:18px;padding:12px 18px}.stf .preppop{width:360px;bottom:80px}.stf .preppop .pp-t{font-size:20px}.stf .preppop dl div,.stf .preppop a,.stf .pp-n{font-size:18px}.stf .pfoot span{font-size:17px}
+@media (max-width:1100px){.stf .plinks{display:none}.wk{grid-template-columns:280px minmax(0,1fr)}.wk-tab{gap:12px;padding:10px 12px}.wk-body{padding:30px 30px 34px}}
+@media (max-width:900px){
+  .stf{font-size:20px}.stf .shero{padding:30px 0 84px}.stf .shero .lead{font-size:21px}
+  .wk{display:block;overflow:visible}.wk-tabs{flex-direction:row;overflow-x:auto;gap:8px;padding:12px;border-radius:23px 23px 0 0}.wk-tab{flex:none;width:auto;background:#fff;padding:10px 16px 10px 10px}.wk-tab small{display:none}.wk-tab b{font-size:20px;white-space:nowrap}.wk-tab i{width:38px;height:38px;font-size:19px}
+  .wk-body{padding:26px 20px 30px}.wk-p h3{font-size:34px}.wk-lead{font-size:21px}.wk-p li{padding-left:54px}.wk-p label b{font-size:23px}.wk-p li p{margin-right:0;font-size:20px}.wk-next{white-space:normal;width:100%;justify-content:center}
+  .wk-rule{padding:22px 20px}.wk-rule ul{font-size:20px}.stf .lkey input,.stf .lkey .btn{width:100%;justify-content:center}.stf .gpanel{padding:24px 18px}.ref summary{padding:22px 64px 22px 20px}.ref summary:after{right:24px}.ref-in{padding:6px 16px 26px}
+}
+.wk-p h3:before,.wk-rule h3:before{content:none!important;display:none!important}.wk-p h3,.wk-rule h3{display:block}
+/* 준비 목록을 펼쳤을 때만 진행 표시를 띄운다 */
+.stf:not(:has(#prep[open])) .prepfab,.stf:not(:has(#prep[open])) .preppop{display:none!important}
+.whead .btn.line{color:#fff;border-color:#ffffff8c}.whead .btn.line:hover{background:#fff;color:#0a1420}
 
 .glead{font-size:21px!important;color:var(--ink)!important;margin:0 0 30px;max-width:860px;text-wrap:pretty}
 
 </style>
 </head>
-<body>
+<body class="stf">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="g-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".55" stop-color="#d62976"/><stop offset=".8" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient>
@@ -1155,141 +1213,125 @@ img{max-width:100%}
 </svg>
 
 <header class="ptop staffbar" id="ptop">
-  <a class="pbrand" href="../../">MIRAE F.M.C<span>직원용 업무 안내</span></a>
-  <nav class="plinks" aria-label="쪽 안 이동"><a href="#leads">접수 내역</a><a href="#ops">업무 순서</a><a href="#gfa">네이버 GFA</a><a href="#asset">자산형 관리</a><a href="#prep">준비 목록</a><a href="#films">업무 영상</a><a href="#guide">화면 안내</a></nav>
+  <a class="pbrand" href="../../">MIRAE F.M.C<span>직원용</span></a>
+  <nav class="plinks" aria-label="쪽 안 이동"><a href="#now">할 일</a><a href="#leads">접수 내역</a><a href="#guide">화면 안내</a><a href="#films">업무 영상</a><a href="#ref">참고 자료</a></nav>
   <a class="phome" href="../">고객 안내 쪽</a>
 </header>
 
 <section class="shero"><div class="pwrap">
-  <p class="kick">STAFF ONLY</p>
   <h1>직원용 업무 안내</h1>
-  <p class="lead">광고 등록, 권한 위임 안내, 로그인 동석, 메타 파트너 연결처럼 미래에프엠씨 직원이 진행하는 절차입니다. 고객 안내 쪽 메뉴에는 드러나지 않으므로 이 주소는 직원끼리만 공유합니다.</p>
-  <ul class="schk"><li>고객 비밀번호는 받지도 적지도 않습니다</li><li>고객 본인 로그인은 고객이 직접 입력하고, 브라우저에 저장하지 않습니다</li><li>계약 종료 시 권한 정리 내역을 고객에게 문자로 남깁니다</li></ul>
+  <p class="lead">담당 고객이 몇 단계인지 선택하면 할 일이 순서대로 나옵니다. 처음이면 1단계부터 봅니다.</p>
+</div></section>
+
+<section class="wk-sec" id="now"><div class="pwrap">
+  <div class="wk">
+    <div class="wk-tabs" role="tablist" aria-label="업무 단계">
+    <button type="button" role="tab" class="wk-tab on" aria-selected="true" aria-controls="wk1"><i>1</i><span><b>접수 확인</b><small>매일 오전</small></span></button>
+    <button type="button" role="tab" class="wk-tab" aria-selected="false" aria-controls="wk2"><i>2</i><span><b>상담과 견적</b><small>1주 차</small></span></button>
+    <button type="button" role="tab" class="wk-tab" aria-selected="false" aria-controls="wk3"><i>3</i><span><b>계약</b><small>1주 차</small></span></button>
+    <button type="button" role="tab" class="wk-tab" aria-selected="false" aria-controls="wk4"><i>4</i><span><b>계정 연결</b><small>2주 차</small></span></button>
+    <button type="button" role="tab" class="wk-tab" aria-selected="false" aria-controls="wk5"><i>5</i><span><b>측정 설치</b><small>2주 차</small></span></button>
+    <button type="button" role="tab" class="wk-tab" aria-selected="false" aria-controls="wk6"><i>6</i><span><b>광고 등록</b><small>2~3주 차</small></span></button>
+    <button type="button" role="tab" class="wk-tab" aria-selected="false" aria-controls="wk7"><i>7</i><span><b>주간 점검</b><small>매주 월요일</small></span></button>
+    <button type="button" role="tab" class="wk-tab" aria-selected="false" aria-controls="wk8"><i>8</i><span><b>월간 보고</b><small>매월 첫 주</small></span></button>
+    </div>
+    <div class="wk-body">
+    <div class="wk-p" id="wk1" role="tabpanel">
+      <p class="wk-when">1단계, 매일 오전</p><h3>접수 확인</h3><p class="wk-lead">새로 들어온 신청을 확인하고 당일에 전화합니다.</p>
+      <ol>
+        <li><label><input type="checkbox"><b>접수 내역 조회</b></label><p>비밀번호를 입력하고 「조회」를 누릅니다. 처리 상태가 「접수」인 신청이 새 신청입니다.</p><div class="wk-links"><a class="wk-go" href="#leads">접수 내역 조회</a></div></li>
+        <li><label><input type="checkbox"><b>신청 내용 확인</b></label><p>업종, 예산, 목적을 먼저 읽습니다. 통화 전에 아래 질문을 준비합니다.<br><b>분양</b> 시행사 승인이 가능한지<br><b>임대</b> 건물주 직접 광고인지, 중개사무소 광고인지</p></li>
+        <li><label><input type="checkbox"><b>당일 전화</b></label><p>표의 전화번호를 누르면 전화가 연결됩니다. 상담 날짜를 정합니다.</p></li>
+        <li><label><input type="checkbox"><b>처리 상태 변경</b></label><p>「접수」를 「통화 완료」로 변경하고 메모에 통화 내용을 적습니다. 저장은 자동입니다.</p></li>
+      </ol>
+      <p class="wk-done"><b>완료 기준</b>새 신청이 모두 「통화 완료」로 표시되어 있습니다.</p><button type="button" class="btn gold wk-next" data-to="2">다음 단계: 상담과 견적</button>
+    </div>
+    <div class="wk-p" id="wk2" role="tabpanel" hidden>
+      <p class="wk-when">2단계, 1주 차</p><h3>상담과 견적</h3><p class="wk-lead">월 예산과 운영 방식을 정하고 견적서를 보냅니다.</p>
+      <ol>
+        <li><label><input type="checkbox"><b>월 예산 계산</b></label><p>회사 홈페이지의 「상품·견적」 계산기를 고객과 함께 보며 월 예산을 정합니다.</p><div class="wk-links"><a class="wk-go" href="../../#estimate">견적 계산기</a></div></li>
+        <li><label><input type="checkbox"><b>운영 방식 선택</b></label><p>세 가지 가운데 하나를 정합니다.<br><b>A 위탁 운영</b> 회사가 광고를 운영<br><b>B 자립 지원</b> 회사가 교육하고 고객이 운영<br><b>C 로그인 동석</b> 고객이 로그인하고 회사가 한 건씩 작업</p><div class="wk-links"><a class="wk-go" href="../#model">운영 방식 비교</a></div></li>
+        <li><label><input type="checkbox"><b>자료 수령</b></label><p>로고, 실물 사진, 광고에 쓸 숫자의 근거 서류를 받습니다.</p></li>
+        <li><label><input type="checkbox"><b>견적서 발송</b></label><p>견적서를 보낸 뒤 접수 내역의 처리 상태를 「견적 발송」으로 변경합니다.</p><div class="wk-links"><a class="wk-go" href="#leads">접수 내역 조회</a></div></li>
+      </ol>
+      <p class="wk-done"><b>완료 기준</b>예산, 운영 방식, 견적서가 모두 정해졌습니다.</p><button type="button" class="btn gold wk-next" data-to="3">다음 단계: 계약</button>
+    </div>
+    <div class="wk-p" id="wk3" role="tabpanel" hidden>
+      <p class="wk-when">3단계, 1주 차</p><h3>계약</h3><p class="wk-lead">아래 네 항목이 계약서에 있는지 확인합니다.</p>
+      <ol>
+        <li><label><input type="checkbox"><b>월 광고비 상한</b></label><p>한 달에 쓸 수 있는 최대 광고비를 금액으로 적습니다.</p></li>
+        <li><label><input type="checkbox"><b>선입금과 미납 조건</b></label><p>A 위탁은 첫 달 50%를 선입금으로 받습니다. 미납 시 광고를 중지한다고 적습니다.</p></li>
+        <li><label><input type="checkbox"><b>위약금 없음</b></label><p>중도 해지 위약금이 없다는 문장을 넣습니다.</p></li>
+        <li><label><input type="checkbox"><b>보장 금지</b></label><p>순위나 문의 건수를 보장한다는 말은 계약서와 통화 모두에서 하지 않습니다.</p></li>
+        <li><label><input type="checkbox"><b>처리 상태 변경</b></label><p>서명 후 처리 상태를 「계약」으로 변경합니다.</p><div class="wk-links"><a class="wk-go" href="#leads">접수 내역 조회</a></div></li>
+      </ol>
+      <p class="wk-done"><b>완료 기준</b>서명한 계약서가 있고 처리 상태가 「계약」입니다.</p><button type="button" class="btn gold wk-next" data-to="4">다음 단계: 계정 연결</button>
+    </div>
+    <div class="wk-p" id="wk4" role="tabpanel" hidden>
+      <p class="wk-when">4단계, 2주 차</p><h3>계정 연결</h3><p class="wk-lead">고객 계정에 직원 권한을 받습니다. 고객 비밀번호는 받지 않습니다.</p>
+      <ol>
+        <li><label><input type="checkbox"><b>네이버 권한 요청</b></label><p>직원 네이버 아이디를 고객에게 문자로 보내고 「운영 관리」로 초대해 달라고 요청합니다.</p><div class="wk-links"><a class="wk-go" data-g="g1" href="#guide">화면 안내</a><a class="wk-go" data-pvf="0" href="#films">영상 28초</a></div></li>
+        <li><label><input type="checkbox"><b>메타 권한 요청</b></label><p>고객의 비즈니스 포트폴리오에서 미래에프엠씨를 파트너로 추가합니다.</p><div class="wk-links"><a class="wk-go" data-g="g5" href="#guide">화면 안내</a></div></li>
+        <li><label><input type="checkbox"><b>계정이 없는 고객</b></label><p>고객과 동석해 계정을 개설합니다. 본인 인증은 고객이 직접 합니다.</p><div class="wk-links"><a class="wk-go" data-g="g2" href="#guide">네이버 개설</a><a class="wk-go" data-g="g4" href="#guide">메타 개설</a><a class="wk-go" data-g="g3" href="#guide">로그인 동석</a></div></li>
+      </ol>
+      <p class="wk-done"><b>완료 기준</b>직원 아이디로 로그인했을 때 고객 계정이 보입니다.</p><button type="button" class="btn gold wk-next" data-to="5">다음 단계: 측정 설치</button>
+    </div>
+    <div class="wk-p" id="wk5" role="tabpanel" hidden>
+      <p class="wk-when">5단계, 2주 차</p><h3>측정 설치</h3><p class="wk-lead">광고를 켜기 전에 설치합니다. 측정 없이 켠 광고는 보고서에 쓸 숫자가 남지 않습니다.</p>
+      <ol>
+        <li><label><input type="checkbox"><b>전화 추적 번호</b></label><p>업체마다 다른 추적 번호를 받아 광고와 안내 페이지에 넣습니다.</p></li>
+        <li><label><input type="checkbox"><b>네이버 전환 추적</b></label><p>신청 완료 화면과 예약 완료 화면에 스크립트를 넣습니다.</p><div class="wk-links"><a class="wk-go" href="#gfa">설치 방법</a></div></li>
+        <li><label><input type="checkbox"><b>메타 픽셀</b></label><p>고객의 안내 페이지에 픽셀을 설치합니다.</p></li>
+        <li><label><input type="checkbox"><b>출처 표시</b></label><p>광고 링크마다 어느 광고인지 구분되는 표시를 답니다.</p></li>
+        <li><label><input type="checkbox"><b>시험 전화와 시험 신청</b></label><p>직접 전화 1회, 신청 1회를 해 보고 숫자가 집계되는지 확인합니다.</p></li>
+      </ol>
+      <p class="wk-done"><b>완료 기준</b>시험 전화와 시험 신청이 모두 집계 화면에 나타납니다.</p><button type="button" class="btn gold wk-next" data-to="6">다음 단계: 광고 등록</button>
+    </div>
+    <div class="wk-p" id="wk6" role="tabpanel" hidden>
+      <p class="wk-when">6단계, 2~3주 차</p><h3>광고 등록</h3><p class="wk-lead">시안을 승인받고 등록합니다.</p>
+      <ol>
+        <li><label><input type="checkbox"><b>시안 2개 제작</b></label><p>같은 광고를 다른 사진이나 문구로 2개 만듭니다.</p></li>
+        <li><label><input type="checkbox"><b>금지 표현 확인</b></label><p>「1위」, 「최저가」, 「확정 수익률」, 「마지막 ○○세대」가 있으면 삭제합니다.</p><div class="wk-links"><a class="wk-go" href="#gfa">금지 표현 목록</a></div></li>
+        <li><label><input type="checkbox"><b>고객 승인</b></label><p>문자나 메일처럼 기록이 남는 방법으로 승인을 받습니다.</p></li>
+        <li><label><input type="checkbox"><b>광고 등록</b></label><p>영상을 보며 같은 순서로 등록합니다.</p><div class="wk-links"><a class="wk-go" data-pvf="1" href="#films">네이버 영상 38초</a><a class="wk-go" data-pvf="3" href="#films">메타 영상 46초</a></div></li>
+        <li><label><input type="checkbox"><b>반려된 경우</b></label><p>반려 사유를 모두 수정해 한 번에 다시 제출합니다. 조금씩 고쳐 여러 번 제출하면 계정이 제한될 수 있습니다.</p></li>
+      </ol>
+      <p class="wk-done"><b>완료 기준</b>광고가 심사를 통과해 노출되고 있습니다.</p><button type="button" class="btn gold wk-next" data-to="7">다음 단계: 주간 점검</button>
+    </div>
+    <div class="wk-p" id="wk7" role="tabpanel" hidden>
+      <p class="wk-when">7단계, 매주 월요일</p><h3>주간 점검</h3><p class="wk-lead">숫자 세 가지를 확인하고 반응이 낮은 시안을 교체합니다.</p>
+      <ol>
+        <li><label><input type="checkbox"><b>숫자 확인</b></label><p>고객마다 지난주 지출, 클릭, 문의를 기록합니다.</p><div class="wk-links"><a class="wk-go" href="https://ads.naver.com" target="_blank" rel="noopener">네이버 광고 ↗</a><a class="wk-go" href="https://adsmanager.facebook.com" target="_blank" rel="noopener">메타 광고 관리자 ↗</a></div></li>
+        <li><label><input type="checkbox"><b>광고비 상한 확인</b></label><p>이번 달 지출이 계약서의 월 광고비 상한을 넘지 않는지 확인합니다.</p></li>
+        <li><label><input type="checkbox"><b>시안 교체</b></label><p>두 시안 가운데 반응이 낮은 시안을 새 시안으로 교체합니다.</p></li>
+        <li><label><input type="checkbox"><b>첫 2주는 예산 유지</b></label><p>집행 후 2주 동안은 예산을 크게 변경하지 않습니다.</p></li>
+      </ol>
+      <p class="wk-done"><b>완료 기준</b>모든 고객의 지난주 지출, 클릭, 문의가 기록되어 있습니다.</p><button type="button" class="btn gold wk-next" data-to="8">다음 단계: 월간 보고</button>
+    </div>
+    <div class="wk-p" id="wk8" role="tabpanel" hidden>
+      <p class="wk-when">8단계, 매월 첫 주</p><h3>월간 보고</h3><p class="wk-lead">지난달 결과를 보고서로 보냅니다.</p>
+      <ol>
+        <li><label><input type="checkbox"><b>보고서 작성</b></label><p>예시와 같은 순서로 씁니다. 광고비, 클릭, 문의·예약, 1건당 비용, 다음 달 조정안을 넣습니다.</p><div class="wk-links"><a class="wk-go" href="../#report">보고서 예시</a></div></li>
+        <li><label><input type="checkbox"><b>집계하지 못한 항목</b></label><p>확인하지 못한 숫자는 빼지 않고 「집계하지 못함」으로 적습니다.</p></li>
+        <li><label><input type="checkbox"><b>보관함 정리</b></label><p>고객 드라이브의 이번 달 폴더에 영상, 사진, 원고, 보고서를 저장합니다.</p><div class="wk-links"><a class="wk-go" href="#asset">보관함 안내</a></div></li>
+        <li><label><input type="checkbox"><b>보고서 발송</b></label><p>고객에게 보내고 다음 달 예산을 확인합니다.</p></li>
+      </ol>
+      <p class="wk-done"><b>완료 기준</b>모든 고객에게 보고서를 발송했습니다.</p>
+    </div>
+    </div>
+  </div>
+  <div class="wk-rule"><h3>모든 단계에서 지킬 것</h3><ul><li>고객 비밀번호는 받지 않고, 적지도 않습니다.</li><li>로그인은 고객이 직접 하고, 브라우저에 저장하지 않습니다.</li><li>계약이 끝나면 직원 권한을 삭제하고 문자로 알립니다.</li></ul></div>
 </div></section>
 
 <section class="psec" id="leads"><div class="pwrap">
-  <div class="phead lt"><p class="kick">LEADS</p><h2>광고 접수 내역</h2><p class="sub">고객 안내 쪽 「광고 접수」에 들어온 신청입니다. 연락처가 들어 있어 비밀번호를 넣어야 열립니다. 비밀번호는 대표가 따로 알려 줍니다.</p></div>
+  <div class="phead lt"><h2>광고 접수 내역</h2><p class="sub">고객이 「광고 접수」로 보낸 신청 목록입니다. 비밀번호는 대표에게 문의합니다.</p></div>
   <form class="lkey" id="lkForm"><input type="password" id="lkPass" placeholder="접수 확인 비밀번호" autocomplete="current-password"><button class="btn gold" type="submit">조회</button><button class="btn line" type="button" id="lkCsv" disabled>CSV 다운로드</button><span id="lkMsg" role="status"></span></form>
   <div class="ltable-wrap"><table class="ltable" id="lkTable" hidden><thead><tr><th>접수 시각</th><th>상호</th><th>담당자·연락처</th><th>업종·지역</th><th>목적·예산</th><th>관심 매체</th><th>문의 내용</th><th>처리 상태</th></tr></thead><tbody></tbody></table></div>
-  <p class="lnote">처리 상태를 바꾸면 즉시 저장됩니다. 접수 → 통화 완료 → 견적 발송 → 계약 → 보류 순서로 씁니다. 상담이 끝나 1년이 지난 접수는 삭제를 요청합니다.</p>
-</div></section>
-
-<section class="psec soft" id="ops"><div class="pwrap">
-  <div class="phead lt"><p class="kick">WORKFLOW</p><h2>새 고객 업무 순서</h2><p class="sub">접수부터 첫 월간 보고까지 보통 5~6주가 걸립니다. 측정 장치를 광고보다 먼저 다는 것이 가장 중요합니다. 측정 없이 켠 광고는 두 달 뒤 보고서에 쓸 숫자가 남지 않습니다.</p></div>
-  <ol class="opsteps">
-    <li><b>접수 확인</b><span>당일</span><p>접수 내역에서 업종, 예산, 목적을 보고 하루 안에 전화합니다. 분양은 시행사 승인 가능 여부, 임대는 광고 주체(건물주 직접인지 중개사무소인지)를 먼저 묻습니다.</p></li>
-    <li><b>상담과 견적</b><span>1주</span><p>회사 홈페이지 「상품·견적」 계산기로 월 예산을 함께 정하고 운영 방식(A 위탁, B 자립, C 동석)을 고릅니다. 광고 숫자의 근거 서류와 로고, 실물 사진을 받습니다.</p></li>
-    <li><b>계약</b><span>1주</span><p>월 광고비 상한, A형 첫 달 50% 선입금, 미납 시 광고 중지, 위약금 없음을 계약서에 적습니다. 순위나 문의 건수는 보장하지 않습니다.</p></li>
-    <li><b>계정 연결</b><span>2주</span><p>네이버는 고객이 직원 아이디를 운영 관리로 초대하고, 메타는 고객 포트폴리오에서 파트너로 연결합니다. 고객 비밀번호는 받지 않습니다(아래 업무 영상과 화면 안내).</p></li>
-    <li><b>측정 장치 설치</b><span>2주</span><p>업체별 전화 추적 번호, 네이버 전환 추적 스크립트(신청·예약 완료 화면), 메타 픽셀, 링크마다 출처 표시를 답니다. 시험 전화와 시험 신청으로 집계되는지 확인합니다.</p></li>
-    <li><b>소재 제작과 심사</b><span>2~3주</span><p>시안 2개를 만들어 고객 서면 승인을 받고 등록합니다. 반려되면 사유를 고쳐 한 번에 다시 올립니다. 조금씩 고쳐 여러 번 올리면 계정이 제한될 수 있습니다.</p></li>
-    <li><b>집행과 주간 점검</b><span>3~6주</span><p>매주 월요일 지출, 클릭, 문의를 확인하고 반응이 낮은 시안을 바꿉니다. 첫 2주는 예산을 크게 바꾸지 않습니다.</p></li>
-    <li><b>월간 보고</b><span>매월 첫 주</span><p>고객 안내 쪽 「보고서 예시」와 같은 순서로 씁니다. 광고비, 클릭, 문의·예약, 1건당 비용, 다음 달 조정, 집계하지 못한 것까지 넣습니다.</p></li>
-  </ol>
-</div></section>
-
-<section class="psec" id="gfa"><div class="pwrap">
-  <div class="phead lt"><p class="kick">NAVER DISPLAY ADS</p><h2>네이버 GFA 운영 교육</h2><p class="sub">GFA는 네이버 메인과 피드, 밴드 같은 화면에 사진과 영상을 띄우는 광고입니다. 검색하기 전의 손님에게 가게를 보여 줍니다. 2026년에 이름과 화면이 두 번 바뀌어 예전 블로그 글과 메뉴가 다릅니다.</p></div>
-  <div class="gfa-grid">
-    <article class="gcard"><h3>현재 명칭과 위치</h3><p>2026년 3월 30일 검색 광고와 GFA가 한 플랫폼으로 합쳐졌고, 「성과형 디스플레이 광고」는 「디스플레이 광고」, 프리미엄 로그분석은 「전환추적」이 되었습니다. 11월 4일에는 광고주센터 이름이 「네이버애즈」로 바뀌었고 주소는 ads.naver.com으로 같습니다.</p></article>
-    <article class="gcard"><h3>권한 받는 법</h3><p>광고 계정 하나로 검색과 디스플레이를 함께 운영합니다. 고객이 계정 관리 → 권한관리 → 멤버관리에서 직원 실명 아이디를 「운영 관리」로 초대합니다. 「운영 조회」나 「보고서」 권한으로는 캠페인을 만들 수 없습니다.</p></article>
-    <article class="gcard"><h3>목표와 과금</h3><p>음식점, 학원, 미용실은 「웹사이트 전환」(예약·신청), 분양은 「웹사이트 전환」(상담 신청), 새 가게 알리기는 「인지도 및 트래픽」으로 시작합니다. 과금은 클릭(CPC), 노출 1,000회(CPM), 영상 조회(CPV) 가운데 고르며, 전환 추적이 쌓이면 자동 입찰 「전환 수 최대화」를 씁니다.</p></article>
-    <article class="gcard"><h3>타겟 정하기</h3><p>지역은 동 단위까지 고릅니다. 동네 가게는 가게가 있는 동과 붙은 동 2~4곳, 분양은 출퇴근권 구 단위로 시작합니다. 연령, 성별, 관심사를 더하고, 전환 추적 스크립트를 단 뒤에는 사이트 방문자(1~180일)를 다시 찾는 맞춤 타겟을 씁니다. 유사 타겟은 기준 명단이 2,000명 이상 필요합니다.</p></article>
-    <article class="gcard"><h3>소재 규격</h3><p>메인 이미지 배너 1250×560, 피드 1200×628 또는 1200×1200, 스마트채널 750×200(PNG)이 대행사 자료에 나온 크기입니다. 게재 위치에 따라 바뀌므로 최종 기준은 소재 등록 화면입니다. 광고주 이름을 넣고, 배너와 연결 페이지 내용을 맞춥니다.</p></article>
-    <article class="gcard warn"><h3>심사에서 반려되는 표현</h3><p>「1위」, 「최다」, 「최저가」 같은 최상급, 효과 보장, 시술 전후 사진, 너무 작은 글씨가 대표 반려 사유입니다. 분양은 「확정 수익률」, 「수익 보장」, 「마지막 ○○세대」가 반려되고, 사업승인 서류나 입주자 모집공고를 요구받을 수 있습니다. 건축물분양법 대상 분양 광고에는 분양신고번호와 날짜, 지번, 연면적, 가격, 층별 용도를 적습니다.</p></article>
-    <article class="gcard"><h3>전환 추적 설치</h3><p>연결 페이지 모든 화면에 네이버 공통 스크립트(wcslog.js, 공통키)를 넣고, 신청 완료나 예약 완료 화면에 전환 스크립트를 넣어 종류를 「lead」(신청), 「schedule」(예약), 「call」(전화)로 지정합니다. 예전 방식(cnv)과 새 방식(trans)을 함께 넣으면 전환이 두 번 집계됩니다.</p></article>
-    <article class="gcard"><h3>운영 리듬</h3><p>대행사 자료는 자동 입찰이 배우려면 광고그룹마다 7일에 전환 40건 안팎이 필요하다고 봅니다. 동네 가게는 이 숫자에 닿기 어려우므로, 내 판단으로는 처음 2주는 클릭 기준으로 운영하고 광고그룹을 잘게 나누지 않는 편이 낫습니다. 예산은 광고그룹당 하루 1만 원 이상으로 잡습니다.</p></article>
-  </div>
-  <p class="gsrc">확인 상태: 플랫폼 통합(2026. 3.)과 네이버애즈 이름 변경(2026. 11.)은 네이버 보도자료, 전환 추적은 네이버 공식 설치 안내(2026. 6. 판)로 확인했습니다. 권한 이름, 소재 크기, 반려 사유, 학습 기준은 대행사 자료에서 확인한 내용이므로 첫 집행 전에 네이버애즈 화면에서 다시 봅니다. 분양 필수 기재 사항은 공정거래위원회 통합공고 기준입니다. 비공식 대행 의심 문의는 네이버 광고 고객센터 1588-5896.</p>
-</div></section>
-
-<section class="psec" id="asset"><div class="pwrap">
-  <div class="phead"><p class="kick">OWNED MEDIA</p><h2>자산형 관리 업무</h2><p class="sub">광고주가 1년, 3년 계속 쓸 수 있도록 계정은 광고주 명의로 만들고, 매달 만든 결과물을 광고주 계정과 보관함에 쌓습니다. 광고주는 적은 월 관리비로 홍보를 계속하고, 회사는 해마다 계약을 갱신하는 고객을 얻습니다.</p></div>
-  <div class="pcol own-t"><table class="ptab"><thead><tr><th>채널</th><th>명의</th><th>회사가 작업하는 방법</th><th>확인 상태</th></tr></thead><tbody>
-    <tr><td>구글 계정</td><td>광고주</td><td>보관함 폴더를 회사 구글 계정에 편집자로 공유</td><td>구글 기본 기능</td></tr>
-    <tr><td>유튜브 채널</td><td>광고주 구글 계정</td><td>유튜브 스튜디오 설정, 권한에서 회사 계정을 관리자나 편집자로 초대</td><td>첫 고객 전 화면 확인</td></tr>
-    <tr><td>구글 비즈니스 프로필</td><td>광고주</td><td>소유자가 회사 계정을 관리자로 초대</td><td>구글 고객센터 안내 확인</td></tr>
-    <tr><td>인스타그램, 페이스북</td><td>광고주 포트폴리오</td><td>메타 파트너 연결(업무 화면 g5)</td><td>확인함</td></tr>
-    <tr><td>네이버 스마트플레이스</td><td>광고주</td><td>매니저 초대 기능 여부 확인 전까지는 원고와 사진을 준비해 광고주와 함께 등록</td><td class="warn">확인 필요</td></tr>
-    <tr><td>네이버 블로그</td><td>광고주</td><td>공동 운영 기능을 확인하지 못함. 원고, 사진, 영상을 준비해 광고주 휴대폰에서 함께 발행하거나 예약 발행</td><td class="warn">확인 필요</td></tr>
-  </tbody></table></div>
-  <div class="prep-grid own-g">
-    <div class="pcol"><h3>매달 하는 일</h3><ol class="opsteps mini">
-      <li><b>원고와 촬영</b><p>블로그 글 4편, 숏폼 2편 기준. 가게 사진은 방문해 찍거나 광고주가 휴대폰으로 보낸 것을 고릅니다.</p></li>
-      <li><b>발행</b><p>관리자 권한이 있는 채널은 회사가 올리고, 없는 채널은 광고주와 함께 올립니다.</p></li>
-      <li><b>보관함 정리</b><p>광고주 드라이브 「미래에프엠씨_홍보자산」 아래 월 폴더(2026-12)에 영상, 사진, 블로그 원고, 보고서를 넣습니다.</p></li>
-      <li><b>월간 보고</b><p>광고비를 쓴 달은 광고 성과, 쉬는 달은 블로그 조회와 채널 구독 변화를 적습니다.</p></li>
-    </ol></div>
-    <div class="pcol"><h3>계약서에 넣을 것</h3><ul class="own-list">
-      <li>결과물 원본 파일 제공과 광고주 이용 권리(저작권 양도인지 이용 허락인지는 법무 검토 후 확정)</li>
-      <li>AI로 만든 장면과 음성이 들어간다는 고지</li>
-      <li>계약 종료 시 회사 관리자 권한 삭제 절차와 기한</li>
-      <li>요금 구성: 개설 패키지(1회), 월 관리비(정액), 광고 대행 수수료(광고를 집행한 달만). 금액은 견적 확인</li>
-    </ul>
-    <h3>하지 않는 것</h3><ul class="own-list">
-      <li>회사나 직원 명의로 계정을 만들어 광고주에게 넘기기. 네이버 약관이 금지하는 아이디 양도에 해당할 수 있습니다(가입 약관 재확인 필요).</li>
-      <li>광고주 비밀번호를 받아 적어 두거나 메신저로 주고받기</li>
-    </ul></div>
-  </div>
-</div></section>
-
-<section class="psec soft" id="prep"><div class="pwrap">
-  <div class="phead lt"><p class="kick">INTERNAL CHECKLIST</p><h2>내부 준비 목록</h2><p class="sub">사업계획서(2026. 12.)의 「회사가 갖출 것」과 도구 예산을 옮겼습니다. 표시한 항목은 이 컴퓨터 브라우저에 저장되며, 오른쪽 아래 「내부 준비」 단추에서 진행 정도를 봅니다.</p></div>
-  <div class="prep-grid">
-    <div class="pcol"><h3>회사가 갖출 것</h3><ul class="pchk" id="pChk">
-      <li><label><input type="checkbox" data-k="biz">사업자등록에 광고대행업 추가(홈택스 정정 신청)</label></li>
-      <li><label><input type="checkbox" data-k="bank">사업용 통장과 카드(도구 결제, A형 광고비 선결제)</label></li>
-      <li><label><input type="checkbox" data-k="google">업무용 구글 계정(회사 메일, 드라이브, 유튜브 채널)</label></li>
-      <li><label><input type="checkbox" data-k="naver">회사 네이버 단체 아이디와 직원별 실명 아이디</label></li>
-      <li><label><input type="checkbox" data-k="meta">메타 비즈니스 포트폴리오(관리자 2명, 전원 2단계 인증)</label></li>
-      <li><label><input type="checkbox" data-k="tools">AI 제작 도구 결제(1~3개월 월 결제로 시험)</label></li>
-      <li><label><input type="checkbox" data-k="contract">계약서, 견적서, 청구서 양식</label></li>
-      <li><label><input type="checkbox" data-k="report">월간 보고서 양식(고객 안내 쪽 예시 기준)</label></li>
-      <li><label><input type="checkbox" data-k="privacy">개인정보 처리방침과 처리 위탁 문구</label></li>
-      <li><label><input type="checkbox" data-k="track">전화 추적 번호 서비스 선택과 시험</label></li>
-      <li><label><input type="checkbox" data-k="case">첫 사례 2건(하모니타워마브러스, 음식점) 집행</label></li>
-      <li><label><input type="checkbox" data-k="tax">세무사 확인(A형 세금계산서, 메타 부가세)</label></li>
-    </ul></div>
-    <div class="pcol"><h3>필요한 계정</h3><table class="ptab"><thead><tr><th>계정</th><th>수</th><th>명의와 용도</th></tr></thead><tbody>
-      <tr><td>메타 비즈니스 포트폴리오</td><td>1</td><td>회사. 회사 페이지, 인스타그램, 광고 계정. 관리자 2명</td></tr>
-      <tr><td>네이버 단체 아이디</td><td>1</td><td>회사. 회사 블로그와 회사 자체 광고</td></tr>
-      <tr><td>직원 실명 네이버 아이디</td><td>직원 수</td><td>본인. 고객 광고 계정의 운영 관리 초대 수신</td></tr>
-      <tr><td>직원 실명 페이스북 프로필</td><td>직원 수</td><td>본인. 고객 포트폴리오 파트너 작업, 2단계 인증</td></tr>
-      <tr><td>구글 회사 계정(Workspace Business Standard)</td><td>2</td><td>회사. 관리자(사장님)와 제작 담당. 회사 메일, 유튜브 채널, 도구 가입 메일</td></tr>
-      <tr><td>AI 제작 도구</td><td>8종 각 1</td><td>회사 카드와 회사 메일로 가입. 편집자가 늘면 편집 도구만 추가</td></tr>
-    </tbody></table>
-    <p class="pmini">메타 신규 포트폴리오는 첫 결제 전 광고 계정 1개, 이후 최대 3개라 초기 A형 고객은 3곳 이내로 받습니다.</p></div>
-  </div>
-  <div class="pcost">
-    <h3>소프트웨어 운영비(월 결제 기준)</h3>
-    <table class="ptab money sw2"><thead><tr><th>구분·소프트웨어</th><th>용도</th><th>월</th><th>12개월</th><th>조건</th></tr></thead><tbody>
-      <tr><td>서버 · Vercel Pro</td><td>회사·분양 홍보 사이트</td><td>29,000원</td><td>348,000원</td><td>$20, 사용자 1명</td></tr>
-      <tr><td>서버 · Supabase Pro</td><td>광고 접수, 고객 자료 저장</td><td>36,250원</td><td>435,000원</td><td>$25, 프로젝트 추가 시 1개당 약 $10</td></tr>
-      <tr><td>업무 · Google Workspace Business Standard</td><td>회사 메일, 드라이브, 유튜브</td><td>40,600원</td><td>487,200원</td><td>$14 × 2계정(관리자, 제작 담당), 연 약정 가격. 회사 도메인 필요</td></tr>
-      <tr><td>제작 · Claude Max</td><td>기획, 문구, 대본</td><td>300,000원</td><td>3,600,000원</td><td>연 결제 없음</td></tr>
-      <tr><td>제작 · 타입캐스트 비즈니스</td><td>한국어 음성</td><td>99,000원</td><td>1,188,000원</td><td>대행사는 비즈니스 요금제 의무</td></tr>
-      <tr><td>제작 · Kling AI Pro</td><td>영상 클립</td><td>47,212원</td><td>566,544원</td><td>유료 등급에서 상업 이용</td></tr>
-      <tr><td>제작 · Google AI Pro</td><td>이미지, 짧은 영상</td><td>29,000원</td><td>348,000원</td><td></td></tr>
-      <tr><td>제작 · 캡컷 프로</td><td>편집, 자막</td><td>25,000원</td><td>300,000원</td><td>앱 안의 음원은 광고에 쓰지 않음</td></tr>
-      <tr><td>제작 · 캔바 비즈니스 + AI 충전</td><td>카드뉴스, 배너</td><td>43,900원</td><td>526,800원</td><td>요금제 13,900원, AI 충전 예산 30,000원</td></tr>
-      <tr class="sum"><td>합계</td><td></td><td>649,962원</td><td>7,799,544원</td><td>연 결제 할인 전. 달러 요금은 1,450원 환산, 부가세 별도</td></tr>
-    </tbody></table>
-    <div class="pfund">
-      <div><span>소프트웨어 운영비</span><b>월 649,962원</b><small>1~3개월 월 결제로 써 보고 4개월째부터 연 결제</small></div>
-      <div><span>광고비 운용자금</span><b>0~1,350만 원</b><small>광고주 선납이나 광고주 카드 결제면 없음. 회사 선결제 후 월말 청구로 3곳이면 1,350만 원</small></div>
-      <div><span>기초 작업 비용</span><b>견적 확인</b><small>전화 추적 번호, 계약서 검토(세무사·법무), 첫 사례 광고비는 결제 전 견적을 받아 여기에 적습니다</small></div>
-    </div>
-    <p class="pmini">금액은 2026년 12월 11일 요금 화면 기준이며 결제 전에 각 도구 요금 화면에서 다시 확인합니다. 지금 사이트의 샘플 영상은 유료 음성 없이 Windows 합성 음성으로 만들었습니다. 고객 납품용은 타입캐스트 비즈니스로 만듭니다. 결정 전 확인할 곳: 세무사(세금계산서, 부가세), 네이버 광고 1588-5896(가상계좌 대납 입금), 부산 강서세무서(광고대행업 업종 코드).</p>
-  </div>
-</div></section>
-
-<section class="psec dark" id="films"><div class="pwrap">
-  <div class="phead"><p class="kick">VIDEO GUIDE</p><h2>업무 영상 4편</h2><p class="sub">고객이 하는 2편과 직원이 하는 2편입니다. 단계 그림을 누르면 그 장면부터 재생됩니다.</p></div>
-  <div class="pvgrid" id="pvGrid"></div>
+  <p class="lnote">처리 상태를 변경하면 자동으로 저장됩니다. 상담 종료 후 1년이 지난 신청은 대표에게 삭제를 요청합니다.</p>
 </div></section>
 
 <section class="psec soft" id="guide"><div class="pwrap">
-  <div class="phead"><p class="kick">STEP BY STEP</p><h2>단계별 화면 안내</h2><p class="sub">고객과 통화하거나 동석할 때 화면을 한 장씩 넘기며 안내합니다. 화면 속 번호는 누르는 순서입니다.</p></div>
+  <div class="phead"><h2>화면 안내</h2><p class="sub">고객과 통화하거나 동석할 때 함께 보는 화면입니다. 화면 속 번호 순서대로 누릅니다.</p></div>
   <div class="gtabs" role="tablist">
     <button type="button" role="tab" data-g="g1" class="on"><svg class="logo"><use href="#lg-naver"/></svg>네이버 권한 위임</button>
     <button type="button" role="tab" data-g="g2"><svg class="logo"><use href="#lg-naver"/></svg>네이버 계정 개설</button>
@@ -1629,6 +1671,107 @@ img{max-width:100%}
 </div></section>
 
 
+<section class="psec dark" id="films"><div class="pwrap">
+  <div class="phead"><h2>업무 영상 4편</h2><p class="sub">직원이 보는 영상은 「광고 등록」 2편입니다. 나머지 2편은 고객에게 보내는 안내 영상입니다.</p></div>
+  <div class="pvgrid" id="pvGrid"></div>
+</div></section>
+
+<section class="psec soft" id="ref"><div class="pwrap">
+  <div class="phead lt"><h2>참고 자료</h2><p class="sub">필요한 항목을 누르면 내용이 펼쳐집니다.</p></div>
+<details class="ref" id="gfa"><summary><b>네이버 GFA 운영</b><span>권한, 목표와 과금, 소재 크기, 금지 표현, 전환 추적 설치</span></summary><div class="ref-in">
+  <div class="phead lt"><p class="sub">GFA는 네이버 메인과 피드, 밴드 같은 화면에 사진과 영상을 띄우는 광고입니다. 검색하기 전의 손님에게 가게를 보여 줍니다. 2026년에 이름과 화면이 두 번 바뀌어 예전 블로그 글과 메뉴가 다릅니다.</p></div>
+  <div class="gfa-grid">
+    <article class="gcard"><h3>현재 명칭과 위치</h3><p>2026년 3월 30일 검색 광고와 GFA가 한 플랫폼으로 합쳐졌고, 「성과형 디스플레이 광고」는 「디스플레이 광고」, 프리미엄 로그분석은 「전환추적」이 되었습니다. 11월 4일에는 광고주센터 이름이 「네이버애즈」로 바뀌었고 주소는 ads.naver.com으로 같습니다.</p></article>
+    <article class="gcard"><h3>권한 받는 법</h3><p>광고 계정 하나로 검색과 디스플레이를 함께 운영합니다. 고객이 계정 관리 → 권한관리 → 멤버관리에서 직원 실명 아이디를 「운영 관리」로 초대합니다. 「운영 조회」나 「보고서」 권한으로는 캠페인을 만들 수 없습니다.</p></article>
+    <article class="gcard"><h3>목표와 과금</h3><p>음식점, 학원, 미용실은 「웹사이트 전환」(예약·신청), 분양은 「웹사이트 전환」(상담 신청), 새 가게 알리기는 「인지도 및 트래픽」으로 시작합니다. 과금은 클릭(CPC), 노출 1,000회(CPM), 영상 조회(CPV) 가운데 고르며, 전환 추적이 쌓이면 자동 입찰 「전환 수 최대화」를 씁니다.</p></article>
+    <article class="gcard"><h3>타겟 정하기</h3><p>지역은 동 단위까지 고릅니다. 동네 가게는 가게가 있는 동과 붙은 동 2~4곳, 분양은 출퇴근권 구 단위로 시작합니다. 연령, 성별, 관심사를 더하고, 전환 추적 스크립트를 단 뒤에는 사이트 방문자(1~180일)를 다시 찾는 맞춤 타겟을 씁니다. 유사 타겟은 기준 명단이 2,000명 이상 필요합니다.</p></article>
+    <article class="gcard"><h3>소재 규격</h3><p>메인 이미지 배너 1250×560, 피드 1200×628 또는 1200×1200, 스마트채널 750×200(PNG)이 대행사 자료에 나온 크기입니다. 게재 위치에 따라 바뀌므로 최종 기준은 소재 등록 화면입니다. 광고주 이름을 넣고, 배너와 연결 페이지 내용을 맞춥니다.</p></article>
+    <article class="gcard warn"><h3>심사에서 반려되는 표현</h3><p>「1위」, 「최다」, 「최저가」 같은 최상급, 효과 보장, 시술 전후 사진, 너무 작은 글씨가 대표 반려 사유입니다. 분양은 「확정 수익률」, 「수익 보장」, 「마지막 ○○세대」가 반려되고, 사업승인 서류나 입주자 모집공고를 요구받을 수 있습니다. 건축물분양법 대상 분양 광고에는 분양신고번호와 날짜, 지번, 연면적, 가격, 층별 용도를 적습니다.</p></article>
+    <article class="gcard"><h3>전환 추적 설치</h3><p>연결 페이지 모든 화면에 네이버 공통 스크립트(wcslog.js, 공통키)를 넣고, 신청 완료나 예약 완료 화면에 전환 스크립트를 넣어 종류를 「lead」(신청), 「schedule」(예약), 「call」(전화)로 지정합니다. 예전 방식(cnv)과 새 방식(trans)을 함께 넣으면 전환이 두 번 집계됩니다.</p></article>
+    <article class="gcard"><h3>운영 리듬</h3><p>대행사 자료는 자동 입찰이 배우려면 광고그룹마다 7일에 전환 40건 안팎이 필요하다고 봅니다. 동네 가게는 이 숫자에 닿기 어려우므로, 내 판단으로는 처음 2주는 클릭 기준으로 운영하고 광고그룹을 잘게 나누지 않는 편이 낫습니다. 예산은 광고그룹당 하루 1만 원 이상으로 잡습니다.</p></article>
+  </div>
+  <p class="gsrc">확인 상태: 플랫폼 통합(2026. 3.)과 네이버애즈 이름 변경(2026. 11.)은 네이버 보도자료, 전환 추적은 네이버 공식 설치 안내(2026. 6. 판)로 확인했습니다. 권한 이름, 소재 크기, 반려 사유, 학습 기준은 대행사 자료에서 확인한 내용이므로 첫 집행 전에 네이버애즈 화면에서 다시 봅니다. 분양 필수 기재 사항은 공정거래위원회 통합공고 기준입니다. 비공식 대행 의심 문의는 네이버 광고 고객센터 1588-5896.</p>
+</div></details>
+<details class="ref" id="asset"><summary><b>홍보 자산 관리</b><span>채널별 계정 명의, 매달 하는 일, 보관함 폴더, 계약서 항목</span></summary><div class="ref-in">
+  <div class="phead"><p class="sub">광고주가 1년, 3년 계속 쓸 수 있도록 계정은 광고주 명의로 만들고, 매달 만든 결과물을 광고주 계정과 보관함에 쌓습니다. 광고주는 적은 월 관리비로 홍보를 계속하고, 회사는 해마다 계약을 갱신하는 고객을 얻습니다.</p></div>
+  <div class="pcol own-t"><table class="ptab"><thead><tr><th>채널</th><th>명의</th><th>회사가 작업하는 방법</th><th>확인 상태</th></tr></thead><tbody>
+    <tr><td>구글 계정</td><td>광고주</td><td>보관함 폴더를 회사 구글 계정에 편집자로 공유</td><td>구글 기본 기능</td></tr>
+    <tr><td>유튜브 채널</td><td>광고주 구글 계정</td><td>유튜브 스튜디오 설정, 권한에서 회사 계정을 관리자나 편집자로 초대</td><td>첫 고객 전 화면 확인</td></tr>
+    <tr><td>구글 비즈니스 프로필</td><td>광고주</td><td>소유자가 회사 계정을 관리자로 초대</td><td>구글 고객센터 안내 확인</td></tr>
+    <tr><td>인스타그램, 페이스북</td><td>광고주 포트폴리오</td><td>메타 파트너 연결(업무 화면 g5)</td><td>확인함</td></tr>
+    <tr><td>네이버 스마트플레이스</td><td>광고주</td><td>매니저 초대 기능 여부 확인 전까지는 원고와 사진을 준비해 광고주와 함께 등록</td><td class="warn">확인 필요</td></tr>
+    <tr><td>네이버 블로그</td><td>광고주</td><td>공동 운영 기능을 확인하지 못함. 원고, 사진, 영상을 준비해 광고주 휴대폰에서 함께 발행하거나 예약 발행</td><td class="warn">확인 필요</td></tr>
+  </tbody></table></div>
+  <div class="prep-grid own-g">
+    <div class="pcol"><h3>매달 하는 일</h3><ol class="opsteps mini">
+      <li><b>원고와 촬영</b><p>블로그 글 4편, 숏폼 2편 기준. 가게 사진은 방문해 찍거나 광고주가 휴대폰으로 보낸 것을 고릅니다.</p></li>
+      <li><b>발행</b><p>관리자 권한이 있는 채널은 회사가 올리고, 없는 채널은 광고주와 함께 올립니다.</p></li>
+      <li><b>보관함 정리</b><p>광고주 드라이브 「미래에프엠씨_홍보자산」 아래 월 폴더(2026-12)에 영상, 사진, 블로그 원고, 보고서를 넣습니다.</p></li>
+      <li><b>월간 보고</b><p>광고비를 쓴 달은 광고 성과, 쉬는 달은 블로그 조회와 채널 구독 변화를 적습니다.</p></li>
+    </ol></div>
+    <div class="pcol"><h3>계약서에 넣을 것</h3><ul class="own-list">
+      <li>결과물 원본 파일 제공과 광고주 이용 권리(저작권 양도인지 이용 허락인지는 법무 검토 후 확정)</li>
+      <li>AI로 만든 장면과 음성이 들어간다는 고지</li>
+      <li>계약 종료 시 회사 관리자 권한 삭제 절차와 기한</li>
+      <li>요금 구성: 개설 패키지(1회), 월 관리비(정액), 광고 대행 수수료(광고를 집행한 달만). 금액은 견적 확인</li>
+    </ul>
+    <h3>하지 않는 것</h3><ul class="own-list">
+      <li>회사나 직원 명의로 계정을 만들어 광고주에게 넘기기. 네이버 약관이 금지하는 아이디 양도에 해당할 수 있습니다(가입 약관 재확인 필요).</li>
+      <li>광고주 비밀번호를 받아 적어 두거나 메신저로 주고받기</li>
+    </ul></div>
+  </div>
+</div></details>
+<details class="ref" id="prep"><summary><b>내부 준비 목록과 비용</b><span>회사 준비 12가지, 필요한 계정, 소프트웨어 운영비</span></summary><div class="ref-in">
+  <div class="phead lt"><p class="sub">사업계획서(2026. 12.)의 「회사가 갖출 것」과 도구 예산을 옮겼습니다. 표시한 항목은 이 컴퓨터 브라우저에 저장되며, 오른쪽 아래 「내부 준비」 단추에서 진행 정도를 봅니다.</p></div>
+  <div class="prep-grid">
+    <div class="pcol"><h3>회사가 갖출 것</h3><ul class="pchk" id="pChk">
+      <li><label><input type="checkbox" data-k="biz">사업자등록에 광고대행업 추가(홈택스 정정 신청)</label></li>
+      <li><label><input type="checkbox" data-k="bank">사업용 통장과 카드(도구 결제, A형 광고비 선결제)</label></li>
+      <li><label><input type="checkbox" data-k="google">업무용 구글 계정(회사 메일, 드라이브, 유튜브 채널)</label></li>
+      <li><label><input type="checkbox" data-k="naver">회사 네이버 단체 아이디와 직원별 실명 아이디</label></li>
+      <li><label><input type="checkbox" data-k="meta">메타 비즈니스 포트폴리오(관리자 2명, 전원 2단계 인증)</label></li>
+      <li><label><input type="checkbox" data-k="tools">AI 제작 도구 결제(1~3개월 월 결제로 시험)</label></li>
+      <li><label><input type="checkbox" data-k="contract">계약서, 견적서, 청구서 양식</label></li>
+      <li><label><input type="checkbox" data-k="report">월간 보고서 양식(고객 안내 쪽 예시 기준)</label></li>
+      <li><label><input type="checkbox" data-k="privacy">개인정보 처리방침과 처리 위탁 문구</label></li>
+      <li><label><input type="checkbox" data-k="track">전화 추적 번호 서비스 선택과 시험</label></li>
+      <li><label><input type="checkbox" data-k="case">첫 사례 2건(하모니타워마브러스, 음식점) 집행</label></li>
+      <li><label><input type="checkbox" data-k="tax">세무사 확인(A형 세금계산서, 메타 부가세)</label></li>
+    </ul></div>
+    <div class="pcol"><h3>필요한 계정</h3><table class="ptab"><thead><tr><th>계정</th><th>수</th><th>명의와 용도</th></tr></thead><tbody>
+      <tr><td>메타 비즈니스 포트폴리오</td><td>1</td><td>회사. 회사 페이지, 인스타그램, 광고 계정. 관리자 2명</td></tr>
+      <tr><td>네이버 단체 아이디</td><td>1</td><td>회사. 회사 블로그와 회사 자체 광고</td></tr>
+      <tr><td>직원 실명 네이버 아이디</td><td>직원 수</td><td>본인. 고객 광고 계정의 운영 관리 초대 수신</td></tr>
+      <tr><td>직원 실명 페이스북 프로필</td><td>직원 수</td><td>본인. 고객 포트폴리오 파트너 작업, 2단계 인증</td></tr>
+      <tr><td>구글 회사 계정(Workspace Business Standard)</td><td>2</td><td>회사. 관리자(사장님)와 제작 담당. 회사 메일, 유튜브 채널, 도구 가입 메일</td></tr>
+      <tr><td>AI 제작 도구</td><td>8종 각 1</td><td>회사 카드와 회사 메일로 가입. 편집자가 늘면 편집 도구만 추가</td></tr>
+    </tbody></table>
+    <p class="pmini">메타 신규 포트폴리오는 첫 결제 전 광고 계정 1개, 이후 최대 3개라 초기 A형 고객은 3곳 이내로 받습니다.</p></div>
+  </div>
+  <div class="pcost">
+    <h3>소프트웨어 운영비(월 결제 기준)</h3>
+    <table class="ptab money sw2"><thead><tr><th>구분·소프트웨어</th><th>용도</th><th>월</th><th>12개월</th><th>조건</th></tr></thead><tbody>
+      <tr><td>서버 · Vercel Pro</td><td>회사·분양 홍보 사이트</td><td>29,000원</td><td>348,000원</td><td>$20, 사용자 1명</td></tr>
+      <tr><td>서버 · Supabase Pro</td><td>광고 접수, 고객 자료 저장</td><td>36,250원</td><td>435,000원</td><td>$25, 프로젝트 추가 시 1개당 약 $10</td></tr>
+      <tr><td>업무 · Google Workspace Business Standard</td><td>회사 메일, 드라이브, 유튜브</td><td>40,600원</td><td>487,200원</td><td>$14 × 2계정(관리자, 제작 담당), 연 약정 가격. 회사 도메인 필요</td></tr>
+      <tr><td>제작 · Claude Max</td><td>기획, 문구, 대본</td><td>300,000원</td><td>3,600,000원</td><td>연 결제 없음</td></tr>
+      <tr><td>제작 · 타입캐스트 비즈니스</td><td>한국어 음성</td><td>99,000원</td><td>1,188,000원</td><td>대행사는 비즈니스 요금제 의무</td></tr>
+      <tr><td>제작 · Kling AI Pro</td><td>영상 클립</td><td>47,212원</td><td>566,544원</td><td>유료 등급에서 상업 이용</td></tr>
+      <tr><td>제작 · Google AI Pro</td><td>이미지, 짧은 영상</td><td>29,000원</td><td>348,000원</td><td></td></tr>
+      <tr><td>제작 · 캡컷 프로</td><td>편집, 자막</td><td>25,000원</td><td>300,000원</td><td>앱 안의 음원은 광고에 쓰지 않음</td></tr>
+      <tr><td>제작 · 캔바 비즈니스 + AI 충전</td><td>카드뉴스, 배너</td><td>43,900원</td><td>526,800원</td><td>요금제 13,900원, AI 충전 예산 30,000원</td></tr>
+      <tr class="sum"><td>합계</td><td></td><td>649,962원</td><td>7,799,544원</td><td>연 결제 할인 전. 달러 요금은 1,450원 환산, 부가세 별도</td></tr>
+    </tbody></table>
+    <div class="pfund">
+      <div><span>소프트웨어 운영비</span><b>월 649,962원</b><small>1~3개월 월 결제로 써 보고 4개월째부터 연 결제</small></div>
+      <div><span>광고비 운용자금</span><b>0~1,350만 원</b><small>광고주 선납이나 광고주 카드 결제면 없음. 회사 선결제 후 월말 청구로 3곳이면 1,350만 원</small></div>
+      <div><span>기초 작업 비용</span><b>견적 확인</b><small>전화 추적 번호, 계약서 검토(세무사·법무), 첫 사례 광고비는 결제 전 견적을 받아 여기에 적습니다</small></div>
+    </div>
+    <p class="pmini">금액은 2026년 12월 11일 요금 화면 기준이며 결제 전에 각 도구 요금 화면에서 다시 확인합니다. 지금 사이트의 샘플 영상은 유료 음성 없이 Windows 합성 음성으로 만들었습니다. 고객 납품용은 타입캐스트 비즈니스로 만듭니다. 결정 전 확인할 곳: 세무사(세금계산서, 부가세), 네이버 광고 1588-5896(가상계좌 대납 입금), 부산 강서세무서(광고대행업 업종 코드).</p>
+  </div>
+</div></details>
+</div></section>
+
 <footer class="pfoot"><span>MIRAE F.M.C 직원용 업무 안내</span><span>절차 영상과 화면은 네이버와 메타가 2026년에 공개한 화면을 참고해 재구성한 예시입니다. 아이디, 금액, 페이지 이름은 가상입니다.</span></footer>
 
 <dialog class="fmodal" id="fmodal" aria-label="업무 영상">
@@ -1837,6 +1980,29 @@ tabs.forEach(b=>b.onclick=()=>{ tabs.forEach(x=>{x.classList.toggle('on',x===b);
   }
 })();
 
+/* 업무 단계 선택, 화면 안내 연결, 접힌 참고 자료 펼침 */
+(() => {
+  const tabs = [...document.querySelectorAll('.wk-tab')], pans = [...document.querySelectorAll('.wk-p')];
+  const LS = 'mirae_step_v1', wk = document.querySelector('.wk');
+  const go = (i, move) => {
+    tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
+    pans.forEach((p, k) => p.hidden = k !== i);
+    try { localStorage.setItem(LS, i); } catch {}
+    if (move) window.scrollTo({ top: wk.getBoundingClientRect().top + scrollY - 96, behavior: 'smooth' });
+    if (innerWidth <= 900) tabs[i].parentElement.scrollTo({ left: tabs[i].offsetLeft - 20, behavior: 'smooth' });
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+  document.querySelectorAll('.wk-next').forEach(b => b.addEventListener('click', () => go(+b.dataset.to - 1, true)));
+  let last = 0; try { last = +localStorage.getItem(LS) || 0; } catch {}
+  if (last > 0 && last < tabs.length) go(last);
+  /* 할 일을 모두 표시하면 「다음 단계」가 강조된다 */
+  pans.forEach(p => p.addEventListener('change', () => p.classList.toggle('ok', [...p.querySelectorAll('input')].every(x => x.checked))));
+  document.querySelectorAll('.wk-go[data-g]').forEach(a => a.addEventListener('click', () => document.querySelector('.gtabs [data-g="' + a.dataset.g + '"]').click()));
+  const open = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
+  addEventListener('hashchange', open); open();
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const d = document.getElementById(a.getAttribute('href').slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; });
+})();
+
 </script>
 
 <!-- ================================================================
@@ -1851,7 +2017,7 @@ tabs.forEach(b=>b.onclick=()=>{ tabs.forEach(x=>{x.classList.toggle('on',x===b);
 ================================================================= -->
 <script type="application/json" id="brick-stack">
 [
-  {"v": 1, "by": "이운희", "at": "진해신항초등학교", "share": "유튜브 레고학교 youtube.com/@legoschool6076 · schoolemotion20", "did": "미래에프엠씨 사이트 광고 계정 연결 절차 쪽(대외용)과 직원용 업무 안내 쪽(사진 첫 장면, 진행 순서, 제작 영상 34편 미리보기, 절차 영상 4편, 운영 방식, 홍보 자산, 자주 묻는 질문)과 첫 화면 절차 구역", "date": "2026-12-10"}
+  {"v": 1, "by": "이운희", "at": "진해신항초등학교", "share": "유튜브 레고학교 youtube.com/@legoschool6076 · schoolemotion20", "did": "미래에프엠씨 사이트 광고 계정 연결 절차 쪽(대외용)과 직원용 업무 안내 쪽(사진 첫 장면, 진행 순서, 제작 영상 36편 미리보기, 절차 영상 4편, 운영 방식, 홍보 자산, 자주 묻는 질문)과 첫 화면 절차 구역", "date": "2026-12-10"}
 ]
 </script>
 <i class="lg-brick" data-by="레고학교 이운희 · 진해신항초등학교" data-share="youtube.com/@legoschool6076 · schoolemotion20" aria-hidden="true" hidden></i>

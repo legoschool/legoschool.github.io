@@ -4,7 +4,7 @@
 <title>해운대 하모니타워마브러스 | 오피스텔 분양 안내</title>
 <meta name="description" content="부산 해운대구 해운대로 723, 부산 2호선 중동역. 중동역, 해운대시장, 바다, 커뮤니티와 집 안을 영상으로 둘러보세요. 17개 타입의 평면과 면적을 비교할 수 있습니다. 분양 문의 1533-8618.">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="해운대 하모니타워마브러스 | 오피스텔 분양 안내"><meta property="og:image" content="https://legoschool.github.io/mirae-fmc/property/hero.webp"><meta property="og:description" content="부산 해운대구 해운대로 723, 부산 2호선 중동역. 중동역, 해운대시장, 바다, 커뮤니티와 집 안을 영상으로 둘러보세요. 17개 타입의 평면과 면적을 비교할 수 있습니다. 분양 문의 1533-8618.">
-<meta name="gallery-version" content="marvelous-20261213-12">
+<meta name="gallery-version" content="marvelous-20261213-12b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%23101f30%22/%3E%3Cpath d=%22M14 9L32 20L14 31Z%22 fill=%22%23edca91%22/%3E%3C/svg%3E"><meta name="theme-color" content="#101923">
 <link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net"><link rel="preload" as="image" href="property/hero.webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -1995,6 +1995,16 @@ body#top{--champagne:#f1d19d;--rule:#ebd7ae55;--muted:#dce3e6;--paper:#fff9ef;--
 }
 
 
+#top #rooms #neighborhood .lc-tabs{display:grid;grid-template-columns:1.28fr 1fr 1fr .82fr;gap:4px}
+#top #rooms #neighborhood .lc-tabs [data-area]{line-height:1.4;color:var(--muted);font-size:clamp(15px,1.22vw,19px);min-height:46px}
+#top #rooms #neighborhood .lc-tabs [data-area]:is([aria-pressed=true],:hover){background:#f6d4a319;color:var(--gold)}
+@media(max-width:500px){
+ #top #rooms #neighborhood .lc-tabs [data-area]{font-size:clamp(14px,3.85vw,16px)}
+}
+@media(max-width:365px){
+ #top #rooms #neighborhood .lc-tabs{grid-template-columns:1fr 1fr}
+}
+
 </style></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol><symbol id="field-pause" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol><symbol id="tri" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8v16.4L20 12z"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol><symbol id="phone" viewBox="0 0 24 24"><path d="M6 3H4Q2 3 3 7q3 11 14 14 4 1 4-1v-4l-5-2-2 2q-4-2-6-6l2-2-2-5z"/></symbol></svg>
@@ -3224,15 +3234,31 @@ document.querySelector('.tp-inquiry').addEventListener('click',()=>{
     timeout = setTimeout(fallback,15000);
     scene.append(f);
   }
-  buttons.forEach((b,n) => b.onclick = () => {observer?.disconnect(); select(n);});
-  link.href = roads[0];
-  let observer;
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { observer.disconnect(); select(0); }
-    }, {rootMargin:'250px'});
-    observer.observe(scene);
-  } else select(0);
+  let roadDelay;
+  function inScene(){
+    const rect=scene.getBoundingClientRect();
+    return Math.min(rect.bottom,innerHeight-24)-Math.max(rect.top,70)>=Math.min(rect.height*.25,innerHeight*.32);
+  }
+  buttons.forEach((b,n)=>b.onclick=()=>{clearTimeout(roadDelay);select(n)});
+  link.href=roads[0];
+  function onScene(){
+    clearTimeout(roadDelay);
+    const rect=scene.getBoundingClientRect();
+    if(rect.bottom<=70 || rect.top>=innerHeight-24){
+      if(frame){remove();picture.hidden=false}
+      return
+    }
+    if(current<2 && !frame && inScene()){
+      roadDelay=setTimeout(()=>{if(current<2&&!frame&&inScene())select(current)},290)
+    }
+  }
+  if('IntersectionObserver' in window){
+    const sceneWatch=new IntersectionObserver(onScene,{rootMargin:'-70px 0px -24px 0px',threshold:[0,.1,.25,.4,.6,.9]});
+    sceneWatch.observe(scene);
+  }else{
+    window.addEventListener('scroll',onScene,{passive:true});onScene()
+  }
+  window.addEventListener('hashchange',onScene);
   window.addEventListener('offline', fallback);
   picture.addEventListener('error', () => {
     if (picture.getAttribute('src') === 'property/hero.webp') {

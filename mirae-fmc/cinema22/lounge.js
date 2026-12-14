@@ -29,7 +29,8 @@ const $=s=>panel.querySelector(s);
 const screen=document.getElementById('screening'), video=screen.querySelector('.mw-stage video');
 const labels={all:'전체',drama:'드라마',tour:'세대 투어',promo:'일반 홍보',saved:'찜한 작품',history:'업로드 기록'};
 const series=[26,39,59,23,56,53,51,50,55];
-const poster=m=>series.includes(m.id)?'media/series/'+m.id+'.jpg':Object.values(m.versions)[0].poster;
+const poster=m=>'media/cards23/'+m.id+'.jpg';
+const backdrop=m=>'media/series/'+m.id+'.jpg';
 const duration=m=>m.versions.wide?.sec??Object.values(m.versions)[0].sec;
 const favorites=new Set([store('picks',[])].flat().filter(id=>byId(id)));
 const marks=new Map();
@@ -65,7 +66,7 @@ function heart(m){
 }
 function showFeature(){
  const id=cycle[feature],m=byId(id),r=newest(),main=id===26;
- hero.innerHTML=`<div class="bill22"><img src="${poster(m)}" alt="" loading="lazy" decoding="async"></div>
+ hero.innerHTML=`<div class="bill22"><img src="${backdrop(m)}" alt="" loading="lazy" decoding="async"></div>
  <div class="cin-copy">
  <div class="cin-kicker"><i></i>${main?esc(leads[id][0]):'추천 단편 드라마'}${main?'<span>'+r.version+'차 공개</span>':''}</div>
  <h3>${esc(m.title)}</h3><p>${esc(leads[id][1])}</p>
@@ -142,7 +143,7 @@ list.addEventListener('pointerover',e=>{
   t.muted=true;t.defaultMuted=true;t.playsInline=true;t.tabIndex=-1;t.setAttribute('aria-hidden','true');
   t.onplaying=()=>t.classList.add('playing22');
   t.onended=()=>{if(t===skim)endSkim()};
-  t.src='media/series/'+card.dataset.watch+'.mp4';
+  t.src=card.dataset.watch==='59'?'media/story22/opening59.mp4':'media/series/'+card.dataset.watch+'.mp4';
   card.querySelector('.cin-image').append(t);t.play().catch(()=>{if(t===skim)endSkim()})
  },420)
 });

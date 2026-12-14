@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 25,
+      "at": "2026-12-15T07:41:53+09:00",
+      "title": "빨간 봉투에서 나온 공연 초대장",
+      "note": "정희와 준호의 고개 움직임을 다듬고 봉투가 자막을 가리지 않도록 조정했으며, 세로 예고편에 와인병과 잔이 온전히 보이도록 구도를 넓혔습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/d6fad6d1-f334-441f-8bff-13b76f1c28f6.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/bc7f2a12-86e7-4061-9f49-d884429b7a51.mp4"
+    },
+    {
       "version": 24,
       "at": "2026-12-15T06:42:10+09:00",
       "title": "현관에서 마주친 유진과 준호",
@@ -163,6 +171,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-15T07:50:06+09:00",
+      "state": "published",
+      "versions": [
+        25
+      ]
+    },
     {
       "at": "2026-12-15T06:50:06+09:00",
       "state": "published",

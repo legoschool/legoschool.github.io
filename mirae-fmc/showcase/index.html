@@ -84,6 +84,15 @@ button[aria-busy=true]{cursor:progress}
 .movie:is(:hover,:focus-visible) .frame .playdisk{opacity:1}
 .movie .frame .playdisk svg{width:15px}
 @media(max-width:600px){.movie .frame .time{top:4px;right:4px;font-size:10px}.movie .frame .playdisk{display:none}}
+</style><style>
+.kit{border-top:1px solid #ffffff25;display:grid;grid-template-columns:1fr auto;gap:22px 36px;align-items:center;padding-top:clamp(32px,4vw,63px);margin-top:clamp(42px,5vw,76px);scroll-margin-top:10px}
+.kit h3{font-size:clamp(25px,2.5vw,38px);margin-bottom:12px}.kit p,.kitList time{color:var(--muted);font-size:16px}
+.kit .actions{gap:12px;flex-wrap:wrap;margin:0}.kit .btn{font-size:16px;min-height:50px}.kit .kitList{grid-column:1/-1;margin:0}
+.kit summary{color:var(--gold);cursor:pointer;padding:13px 0;font-size:16px;font-weight:650}
+.kitList a{display:flex;align-items:center;gap:20px;border-top:1px solid var(--line);padding:16px 0;font-size:16px}.kitList a svg{margin-left:auto;color:var(--gold)}
+.kitList a:hover{color:var(--gold)}.kitJump{display:flex;gap:24px;flex-wrap:wrap}
+@media(max-width:960px){.kit{grid-template-columns:1fr;gap:15px}.kit .btn{font-size:15px;padding-inline:16px}}
+@media(max-width:700px){.kit .actions{gap:8px}.kit .btn{font-size:14px;padding-inline:11px;gap:6px}.kit p,.kitList time,.kitList a{font-size:14px}.kitList a{gap:11px}.kitJump{gap:0;display:grid}.under{gap:14px;align-items:flex-start}.kitList a svg{width:15px}}
 </style></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0">
@@ -137,7 +146,7 @@ button[aria-busy=true]{cursor:progress}
   <a class="textlink" href="#report">효과 측정 방법 <svg><use href="#down"/></svg></a></div>
   <div id="pairGallery"></div>
  </div>
- <div class="under"><span>드라마는 창작물이며 일부 영상에 생성형 AI를 사용했습니다.</span><a class="textlink" href="https://legoschool.github.io/mirae-fmc/?v=22#showing-history" target="_blank" rel="noopener">제작 기록 <svg><use href="#out"/></svg></a></div>
+ <div class="under"><span>드라마는 창작물이며 일부 영상에 생성형 AI를 사용했습니다.</span><div class="kitJump"><a class="textlink" href="#materials">시연 자료 <svg><use href="#down"/></svg></a><a class="textlink" href="https://legoschool.github.io/mirae-fmc/?v=22#showing-history" target="_blank" rel="noopener">드라마 기록 <svg><use href="#out"/></svg></a></div></div>
 </section>
 <section class="light" id="space">
  <div class="wrap section roomGrid">
@@ -192,6 +201,15 @@ button[aria-busy=true]{cursor:progress}
    <div role="status" id="calcResult">광고비 ÷ 유효 문의 수 · 입력값은 외부로 전송되지 않습니다.</div>
   </div>
  </div>
+<section class="kit" id="materials" aria-label="캠페인 자료">
+<div><h3>캠페인 영상과 제안서</h3><p>광고부터 공간 체험, 효과 측정까지 한 번에 보세요.</p></div>
+<div class="actions"><a class="btn gold" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/0f848317-7a38-4001-b827-c94a4d17f57a.mp4" target="_blank" rel="noopener"><svg><use href="#play"/></svg>76초 통합 시연</a><a class="btn glass" href="./Marvelous-Proposal.pdf" target="_blank" rel="noopener">제안서 PDF <svg><use href="#out"/></svg></a></div>
+<details class="kitList"><summary>캠페인 영상 업로드 기록</summary><a target="_blank" rel="noopener" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/0f848317-7a38-4001-b827-c94a4d17f57a.mp4"><time datetime="2026-12-14">2026.12.14</time>76초 통합 시연<svg><use href="#out"/></svg></a>
+<a target="_blank" rel="noopener" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/d15395c5-516e-4cee-a01b-9aafe68fd9cd.mp4"><time datetime="2026-12-14">2026.12.14</time>15초 B편 · 실제 테라스<svg><use href="#out"/></svg></a>
+<a target="_blank" rel="noopener" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/952e22b5-fbc0-4ae3-9702-80a33539a4be.mp4"><time datetime="2026-12-14">2026.12.14</time>15초 A편 · 테라스의 아침<svg><use href="#out"/></svg></a>
+<a target="_blank" rel="noopener" href="https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/e89a5802-f4b1-4dbb-ae1b-c3531d9352fd.mp4"><time datetime="2026-12-14">2026.12.14</time>48초 캠페인 · 살고 싶은 하루<svg><use href="#out"/></svg></a>
+</details>
+</section>
 </section>
 </main>
 <footer><div class="wrap foot">

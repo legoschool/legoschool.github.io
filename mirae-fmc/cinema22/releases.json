@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 15,
+      "at": "2026-12-14T21:42:58+09:00",
+      "title": "엄마의 전화를 듣는 유진",
+      "note": "첫 대화에서 눈을 깜박일 때 남던 잔상을 줄이고, 엄마의 말을 들으며 유진이 살짝 고개를 숙이도록 다듬고 통화 자막을 대사에 맞춰 나눴습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/a65be5d1-82b3-4ca0-893a-538720487210.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/074a4896-efb2-402b-8ba1-136f789aa17f.mp4"
+    },
+    {
       "version": 14,
       "at": "2026-12-14T20:46:24+09:00",
       "title": "식탁에서 밝혀진 준호의 배역",
@@ -83,6 +91,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-14T21:50:06+09:00",
+      "state": "published",
+      "versions": [
+        15
+      ]
+    },
     {
       "at": "2026-12-14T20:50:06+09:00",
       "state": "published",

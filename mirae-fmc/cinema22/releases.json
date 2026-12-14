@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 17,
+      "at": "2026-12-14T23:41:21+09:00",
+      "title": "식탁에 걸려 온 전화와 현관의 유진",
+      "note": "식탁 대화와 현관 장면에서 고개 움직임과 눈 깜박임을 다듬고, 손과 대본이 잘 보이도록 통화 표시와 자막을 옮겼습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/f4ef82c5-114e-4b26-a89b-99663abca900.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/28906793-0a50-427a-bae9-62ea8d4f0c65.mp4"
+    },
+    {
       "version": 16,
       "at": "2026-12-14T22:47:23+09:00",
       "title": "와인과 반지 앞에 선 두 사람",
@@ -99,6 +107,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-14T23:50:06+09:00",
+      "state": "published",
+      "versions": [
+        17
+      ]
+    },
     {
       "at": "2026-12-14T22:50:06+09:00",
       "state": "published",

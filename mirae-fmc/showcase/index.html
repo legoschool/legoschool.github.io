@@ -160,7 +160,7 @@ button[aria-busy=true]{cursor:progress}
  <div class="head"><div><div class="over">BEHIND THE FILM</div><h2>대본에서 영상까지</h2></div><a class="textlink" href="#making">제작 기술 <svg><use href="#down"/></svg></a></div>
  <div class="deskChoice"><label for="workSelect">대본 선택</label><select id="workSelect"></select><button id="workPrev" class="icon" aria-label="이전 대본"><svg><use href="#back"/></svg></button><button id="workNext" class="icon" aria-label="다음 대본"><svg><use href="#next"/></svg></button></div>
  <div class="workGrid">
-  <div class="workMonitor"><video controls preload="none" playsinline id="workVideo" aria-label="대본 장면별 재생"></video><div class="subline"><small id="workTime"></small><b id="workQuote"></b></div>
+  <div class="workMonitor"><video controls preload="none" playsinline id="workVideo" aria-label="대본 장면별 재생"></video><button type="button" id="deskError" class="textlink" hidden>영상을 불러오지 못했습니다. 다시 재생하기</button><div class="subline"><small id="workTime"></small><b id="workQuote"></b></div>
   <h3 id="workTitle"></h3><p id="workIdea"></p></div>
   <div class="workText"><div class="scriptHeader"><strong>장면별 대본</strong><span id="sceneNr"></span></div><p>원하는 대사를 누르면 해당 장면부터 재생됩니다.</p>
    <div id="cueList" aria-label="장면별 대사와 연출"></div>
@@ -591,7 +591,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(!e.isInt
 document.addEventListener('visibilitychange',()=>{if(document.hidden)reel.pause()});
 screen.addEventListener('play',()=>reel.pause(),true);
 $('#reset').addEventListener('click',()=>{reel.pause();didCount=false;playedTime=0;prevMark=null});
-$('#viewScript').onclick=()=>{const k=current;const at=player.currentTime;closeMovie();deskChoose(k);go('studio');if(at>0){pending=at;reel.currentTime=at;cueHighlight(at,true)}};
+$('#viewScript').onclick=()=>{const k=current;const at=player.currentTime;closeMovie();deskChoose(k);go('studio');if(at>0){pending=at;cueHighlight(at,true);reel.preload='metadata';reel.load()}};
 let page=0;
 const panels=all('.reader article');
 function readPage(n){

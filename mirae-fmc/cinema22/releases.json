@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 13,
+      "at": "2026-12-14T19:41:57+09:00",
+      "title": "식탁에서 마주한 모녀",
+      "note": "모녀가 대화할 때 눈 깜박임의 잔상을 줄이고, 예고편에서 자막과 통화 표시가 와인 잔과 팔을 가리지 않도록 옮겼습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/8c1f4d0f-4174-433e-9d12-d28879f38132.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/3a422a70-b809-45cd-91f3-3a5d698ba3dc.mp4"
+    },
+    {
       "version": 12,
       "at": "2026-12-14T18:41:54+09:00",
       "title": "첫 연극 연습",
@@ -67,6 +75,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-14T19:50:06+09:00",
+      "state": "published",
+      "versions": [
+        13
+      ]
+    },
     {
       "at": "2026-12-14T18:50:06+09:00",
       "state": "published",

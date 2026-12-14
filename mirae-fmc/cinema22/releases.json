@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 18,
+      "at": "2026-12-15T00:44:31+09:00",
+      "title": "빨간 봉투 속 공연 초대장",
+      "note": "식탁에서 유진과 준호의 고개 움직임을 다듬고, 초대장의 출연진 이름을 키우고 소품이 보이는 순서에 맞춰 자막을 나눴습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/b990771c-d663-4b7e-aae6-6b7aa1c859b8.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/bc8dbffe-4849-4531-9a7e-0c04f16bb9e7.mp4"
+    },
+    {
       "version": 17,
       "at": "2026-12-14T23:41:21+09:00",
       "title": "식탁에 걸려 온 전화와 현관의 유진",
@@ -107,6 +115,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-15T00:50:06+09:00",
+      "state": "published",
+      "versions": [
+        18
+      ]
+    },
     {
       "at": "2026-12-14T23:50:06+09:00",
       "state": "published",

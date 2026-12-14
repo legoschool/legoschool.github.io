@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 24,
+      "at": "2026-12-15T06:42:10+09:00",
+      "title": "현관에서 마주친 유진과 준호",
+      "note": "준호가 반지 상자를 살짝 드는 동작과 유진이 식탁에서 손을 펴는 몸짓을 다듬고, 세로 예고편에서 상자가 온전히 보이도록 구도와 자막 타이밍을 조정했습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/a7b114e9-f9dd-4b32-b97b-9c69af007a55.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/61f66c9f-efe9-4dfb-ae10-917d662efb42.mp4"
+    },
+    {
       "version": 23,
       "at": "2026-12-15T05:44:50+09:00",
       "title": "준호의 농담과 현관 손잡이",
@@ -155,6 +163,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-15T06:50:06+09:00",
+      "state": "published",
+      "versions": [
+        24
+      ]
+    },
     {
       "at": "2026-12-15T05:50:06+09:00",
       "state": "published",

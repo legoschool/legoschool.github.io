@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 20,
+      "at": "2026-12-15T02:42:22+09:00",
+      "title": "연습이 끝난 뒤, 너도 올래?",
+      "note": "유진이 휴대폰을 내리는 동작과 마지막 식탁 대화의 화면 전환을 다듬고, 예고편 첫 문답에서 고개 움직임과 자막 위치를 조정했습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/cb7f93d5-b980-4deb-8ce9-d71d974a91a6.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/909f227b-8132-488d-8efd-b05f468be1a9.mp4"
+    },
+    {
       "version": 19,
       "at": "2026-12-15T01:46:00+09:00",
       "title": "유진이 담은 엄마의 연극 연습",
@@ -123,6 +131,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-15T02:50:06+09:00",
+      "state": "published",
+      "versions": [
+        20
+      ]
+    },
     {
       "at": "2026-12-15T01:50:06+09:00",
       "state": "published",

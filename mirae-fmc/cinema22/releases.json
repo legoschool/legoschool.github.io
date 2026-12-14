@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 23,
+      "at": "2026-12-15T05:44:50+09:00",
+      "title": "준호의 농담과 현관 손잡이",
+      "note": "본편 통화 자막을 말의 흐름에 맞춰 나누고 식탁에서 농담하는 준호의 표정을 보여 주었으며, 두 영상 모두 현관 손잡이를 내리는 동작을 넣었습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/af94d39a-5250-4184-ac7a-ed77e56afb21.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/90e8ab98-1a3e-4889-8e7c-a025ea2ff0d5.mp4"
+    },
+    {
       "version": 22,
       "at": "2026-12-15T04:54:26+09:00",
       "title": "유진의 전화와 준호의 농담",
@@ -147,6 +155,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-15T05:50:06+09:00",
+      "state": "published",
+      "versions": [
+        23
+      ]
+    },
     {
       "at": "2026-12-15T04:50:06+09:00",
       "state": "published",

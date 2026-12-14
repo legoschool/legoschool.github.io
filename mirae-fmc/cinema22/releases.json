@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 22,
+      "at": "2026-12-15T04:54:26+09:00",
+      "title": "유진의 전화와 준호의 농담",
+      "note": "유진이 휴대폰을 드는 동작과 통화 자막을 다듬고, 예고편에서 반지 상자를 보여준 뒤 농담하는 준호의 표정으로 돌아오도록 했습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/02180101-0da0-42c0-b653-b622d9957338.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/5d980190-7fb7-437a-897e-f7302ea68e73.mp4"
+    },
+    {
       "version": 21,
       "at": "2026-12-15T03:47:04+09:00",
       "title": "내 이름으로 무대에 서 보고 싶어",
@@ -139,6 +147,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-15T04:50:06+09:00",
+      "state": "published",
+      "versions": [
+        22
+      ]
+    },
     {
       "at": "2026-12-15T03:50:06+09:00",
       "state": "published",

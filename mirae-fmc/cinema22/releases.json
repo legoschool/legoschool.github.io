@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 21,
+      "at": "2026-12-15T03:47:04+09:00",
+      "title": "내 이름으로 무대에 서 보고 싶어",
+      "note": "모녀의 첫 문답과 대본 위 손동작을 다듬고 대사에 맞춰 자막을 나눴으며, 예고편에는 전화를 받는 준호의 표정을 담았습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/62cee8de-1036-4efe-984b-ba7e45e0e1f1.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/8b687f9a-04d5-4ea7-a297-6a0a8dec961a.mp4"
+    },
+    {
       "version": 20,
       "at": "2026-12-15T02:42:22+09:00",
       "title": "연습이 끝난 뒤, 너도 올래?",
@@ -131,6 +139,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-15T03:50:06+09:00",
+      "state": "published",
+      "versions": [
+        21
+      ]
+    },
     {
       "at": "2026-12-15T02:50:06+09:00",
       "state": "published",

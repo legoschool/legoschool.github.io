@@ -9,10 +9,11 @@
 <link rel="preload" as="image" href="gallery25/hero-m.jpg" media="(max-width:740px)">
 <link rel="preload" as="font" href="gallery25/serif.ttf" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="gallery25/style.css?v=25">
+<link rel="stylesheet" href="gallery26/series.css?v=03873e3b2f">
 <script defer src="gallery25/catalog.js?v=25"></script>
 <script defer src="gallery25/units.js?v=25"></script>
 <script defer src="gallery25/agency.js?v=25"></script>
-<script defer src="gallery25/app.js?v=25"></script>
+<script defer src="gallery26/app.js?v=03873e3b2f"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -47,6 +48,10 @@
 <section id="shorts" class="area" data-hall="shorts">
 <div class="mast"><div><h2>쇼츠관</h2><span class="count" id="shortNum"></span></div><div class="railnav" data-shelf="shelfShort"></div></div>
 <div id="shortFilter" class="selectors" aria-label="쇼츠 주제"></div>
+<div id="seriesBar" hidden>
+<div><strong>마브러스 광고 시리즈</strong><span id="seriesLength"></span></div>
+<button type="button" id="seriesPlay"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span></span></button>
+</div>
 <div id="shelfShort" class="rail vertical" aria-label="쇼츠 목록"></div>
 </section>
 <section id="building" class="area" data-hall="building">
@@ -78,7 +83,10 @@
 <dialog id="screen" aria-label="영상 재생">
 <button class="round closer" aria-label="닫기"><svg class="ico"><use href="#end"/></svg></button>
 <div class="watch"><div class="viewbox"><video id="movie" playsinline controls preload="metadata" controlslist="nodownload"></video><button id="unmute" class="primary" hidden>소리 켜기</button><div id="issue" hidden><span>영상을 불러오지 못했습니다.</span> <button>다시 재생</button></div></div>
-<aside class="info"><div class="watchHead"><span class="gold" id="kind"></span><button class="copyLink" aria-label="영상 링크 복사"><svg class="ico"><use href="#link"/></svg><span>공유</span></button></div><h2 id="title"></h2><p id="story"></p>
+<aside class="info"><div class="watchHead"><span class="gold" id="kind"></span><button class="copyLink" aria-label="영상 링크 복사"><svg class="ico"><use href="#link"/></svg><span>공유</span></button></div><div id="seriesState" hidden>
+<span id="seriesStatus" role="status" aria-live="polite"></span>
+<button id="seriesToggle" type="button"></button>
+</div><a id="seriesContact" href="tel:0517530007" hidden>분양사무실 051-753-0007</a><h2 id="title"></h2><p id="story"></p>
 <div id="cuts"></div><div id="chapters"></div><div class="follow"><div>이어 보기</div><button id="upNext"></button></div>
 <div id="watchCall"><a href="#building">세대 둘러보기</a><a href="tel:0517530007">분양사무실 051-753-0007</a></div>
 </aside></div>

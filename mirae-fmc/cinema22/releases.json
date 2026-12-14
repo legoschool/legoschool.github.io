@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 16,
+      "at": "2026-12-14T22:47:23+09:00",
+      "title": "와인과 반지 앞에 선 두 사람",
+      "note": "통화 중 준호가 살짝 고개를 끄덕이도록 다듬고, 식탁에서 두 사람의 손과 와인병이 잘 보이도록 자막을 옮겼습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/87714ece-0706-4ae7-a781-962355c50f51.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/828d69ea-482a-445f-8a3d-2fc6df56e37d.mp4"
+    },
+    {
       "version": 15,
       "at": "2026-12-14T21:42:58+09:00",
       "title": "엄마의 전화를 듣는 유진",
@@ -91,6 +99,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-14T22:50:06+09:00",
+      "state": "published",
+      "versions": [
+        16
+      ]
+    },
     {
       "at": "2026-12-14T21:50:06+09:00",
       "state": "published",

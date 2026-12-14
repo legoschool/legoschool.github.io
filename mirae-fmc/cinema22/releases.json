@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 11,
+      "at": "2026-12-14T18:27:18+09:00",
+      "title": "엄마가 숨긴 건 결혼일까?",
+      "note": "예고편의 마지막 질문을 2초간 보여 주고 하단 고지 글씨를 키웠습니다. 본편은 10차와 같습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/87575a9e-6200-49d1-9b65-0d4c2f03d3bc.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/c9979764-1d79-4ae8-8ccf-61918579b6a7.mp4"
+    },
+    {
       "version": 10,
       "at": "2026-12-14T17:54:34+09:00",
       "title": "빨간 봉투의 비밀",

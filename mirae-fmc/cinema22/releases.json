@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 14,
+      "at": "2026-12-14T20:46:24+09:00",
+      "title": "식탁에서 밝혀진 준호의 배역",
+      "note": "마지막 식탁 대화에서 세 사람의 표정과 대사에 맞춰 자막을 나누고, 예고편 현관 장면에서 자막이 봉투와 손을 가리지 않도록 옮겼습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/61a41c01-13da-4dc2-b75e-583d17b57f10.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/8a838d84-057a-4017-b85b-8450f72fa50a.mp4"
+    },
+    {
       "version": 13,
       "at": "2026-12-14T19:41:57+09:00",
       "title": "식탁에서 마주한 모녀",
@@ -75,6 +83,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-14T20:50:06+09:00",
+      "state": "published",
+      "versions": [
+        14
+      ]
+    },
     {
       "at": "2026-12-14T19:50:06+09:00",
       "state": "published",

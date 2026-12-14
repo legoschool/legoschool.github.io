@@ -2,6 +2,14 @@
   "schema": 1,
   "releases": [
     {
+      "version": 19,
+      "at": "2026-12-15T01:46:00+09:00",
+      "title": "유진이 담은 엄마의 연극 연습",
+      "note": "모녀의 대화에 맞춰 자막을 나누고 유진이 휴대폰을 들어 촬영하는 동작을 다듬었으며, 예고편 마지막 질문을 얼굴 아래로 옮겼습니다.",
+      "main": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/59bad760-e21c-4b70-a5aa-ac316724d4f8.mp4",
+      "trailer": "https://d2ol7oe51mr4n9.cloudfront.net/user_3JO0mNQmIlxubqZtDYL2LqMDDvt/8b861bf8-64df-4595-af53-c79789b2e4a3.mp4"
+    },
+    {
       "version": 18,
       "at": "2026-12-15T00:44:31+09:00",
       "title": "빨간 봉투 속 공연 초대장",
@@ -115,6 +123,13 @@
     }
   ],
   "checks": [
+    {
+      "at": "2026-12-15T01:50:06+09:00",
+      "state": "published",
+      "versions": [
+        19
+      ]
+    },
     {
       "at": "2026-12-15T00:50:06+09:00",
       "state": "published",

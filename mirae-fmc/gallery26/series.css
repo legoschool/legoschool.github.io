@@ -214,7 +214,7 @@
 @media (min-width: 600px) and (max-width: 1060px) {
   #shelfDirect .shortCard > .filmVotes { align-self: stretch; margin-top: 0 }
 }
-#shortSave .filmVotes, #mainSave .filmVotes, #units .un-screen .filmVotes { margin-top: 8px }
+#shortSave .filmVotes, #main-ad .mainSave .filmVotes, #units .un-screen .filmVotes { margin-top: 8px }
 :is(.filmVotes,#units .filmVotes) > button {
   display: flex;
   align-items: center;
@@ -289,8 +289,8 @@
 #main-ad .featureName{font-size:clamp(21px,2vw,42px);line-height:1.3;text-align:left;font-weight:780;letter-spacing:-.06em;margin:9px 0 13px;word-break:keep-all}
 #main-ad .featureName:hover{color:var(--gold)}
 #main-ad .filmSummary{font-size:clamp(14px,1.12vw,20px);line-height:1.75;margin:0;letter-spacing:-.04em}
-#mainSave{display:flex;flex-direction:column;justify-content:center}
-#mainSave .shortDownload{margin-top:0}
+#main-ad .mainSave{display:flex;flex-direction:column;justify-content:center}
+#main-ad .mainSave .shortDownload{margin-top:0}
 .heroCta .insideGo{font-size:clamp(14px,1.05vw,20px);font-weight:600;display:inline-flex;align-items:center;gap:4px;color:white;text-shadow:0 1px 4px #1119;white-space:nowrap}
 .heroCta .insideGo .ico{width:16px;height:16px}
 .heroCta .insideGo:hover{color:var(--gold)}
@@ -312,7 +312,7 @@
 @media(min-width:741px) and (max-width:1090px){
  #main-ad .headlineFeature{grid-template-columns:45% 1fr;gap:15px 26px}
  #main-ad .headlinePoster{grid-row:1/3;aspect-ratio:auto;height:100%;max-height:312px}
- #mainSave{max-width:360px}
+ #main-ad .mainSave{max-width:360px}
 }
 @media(max-width:740px){
  #topbar nav{grid-template-columns:1fr 1fr 1.23fr .78fr .94fr;gap:0}
@@ -326,3 +326,12 @@
  .heroCta .insideGo .ico{width:13px;height:13px}
 }
 @media(max-width:365px){#topbar nav{margin-inline:-6px}#topbar nav a{font-size:11.9px}}
+
+#main-ad h2{margin-bottom:12px}
+#main-ad .headlines{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,48px);border-block:1px solid #e9d7b524;padding-block:clamp(20px,2vw,38px)}
+#main-ad .headlineFeature{display:flex;flex-direction:column;align-items:stretch;gap:14px;border:0;padding:0;min-width:0}
+#main-ad .headlinePoster{height:auto;max-height:none;aspect-ratio:16/9}
+#main-ad .mainText{flex:1}
+#main-ad .featureName{margin:2px 0 8px;text-wrap:balance}
+#main-ad .mainSave{max-width:none}
+@media(max-width:740px){#main-ad .headlines{grid-template-columns:1fr;gap:30px}}

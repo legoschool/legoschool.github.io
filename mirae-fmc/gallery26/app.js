@@ -25,39 +25,56 @@ const rooms=[40,42,44,41,43,35,64,33,57,3,5,34].map(n=>key(n,'wide'));
 const town=[60,61,62,63,4,1,2,36].map(n=>key(n,'wide'));
 const brand=Object.keys(movies).filter(x=>!movies[x].tower).sort((a,b)=>Number(movies[b].group==='drama')-Number(movies[a].group==='drama')).map(n=>key(n,'wide'));
 const system={shelfShort:shorts,shelfRoom:rooms,shelfDrama:dramas,shelfTown:town,shelfBrand:brand};
-const descript=k=>{let m=item(k),v=cut(k),format=k.split('.')[1];if(m.group==='campaign')return v.kind;if(format==='trailer')return '예고편';if(format.startsWith('ad'))return '짧은 광고';if(format.startsWith('short'))return '단편 드라마';if(!m.tower)return m.tag;if(m.group==='promo'&&['52','54','57','58'].includes(k.split('.')[0])&&format==='wide')return '라이프스타일';return({tour:'세대 투어',drama:'드라마',promo:parseInt(k)===66?'쇼츠':([60,61,62,63,4].includes(parseInt(k))?'집과 동네':'홍보 영상')})[m.group]};
+const descript=k=>{let m=item(k),v=cut(k),format=k.split('.')[1];if(m.group==='headline')return '메인 광고';if(m.group==='direct')return v.kind;if(m.group==='interior')return v.kind||'실내 투어';if(m.group==='campaign')return v.kind;if(format==='trailer')return '예고편';if(format.startsWith('ad'))return '짧은 광고';if(format.startsWith('short'))return '단편 드라마';if(!m.tower)return m.tag;if(m.group==='promo'&&['52','54','57','58'].includes(k.split('.')[0])&&format==='wide')return '라이프스타일';return({tour:'세대 투어',drama:'드라마',promo:parseInt(k)===66?'쇼츠':([60,61,62,63,4].includes(parseInt(k))?'집과 동네':'홍보 영상')})[m.group]};
 const describe=k=>({'56.short':'책 한 권, 의자 두 개. 둘이 사는 집에서 각자 편한 자리를 찾습니다.','56.short-tall':'둘이 사는 집에서 각자 편한 자리를 찾습니다.','55.short-tall':'아침엔 각자의 속도로, 저녁엔 한 식탁에서 만납니다.','53.short-tall':'오랜만에 만나는 친구들과 이번에는 집에서 모이기로 했습니다.','51.short-tall':'퇴근하고 나면 계단 위에서 나만의 시간이 시작됩니다.','40.spot':'커피 한 잔을 들고 어디에 앉을까요?','40.reel':'창가, 중층, 테라스. 우리 집에서 좋아하는 자리 세 곳을 고릅니다.'}[k]||item(k).quote);
-function tile(k){
- let v=cut(k);
- if(item(k).group==='campaign'){
-  const no=String(campaign.indexOf(k)+1).padStart(2,'0');
-  return '<button type="button" class="tile seriesTile" data-key="'+k+'" aria-label="'+esc(no+'편 '+v.t+' · '+v.kind+' · '+dur(v.sec)+' 재생')+'"><span class="art"><img loading="lazy" decoding="async" src="'+esc(v.art)+'" alt=""><time>'+dur(v.sec)+'</time><span class="playIcon">'+ic('play')+'</span></span><small>'+no+' <span>·</span> '+esc(v.kind)+'</small><strong>'+esc(v.t)+'</strong><span class="seriesQuote">'+esc(item(k).quote)+'</span></button>';
- }
- return '<button type="button" class="tile" data-key="'+k+'" aria-label="'+esc(v.t)+' '+descript(k)+' '+dur(v.sec)+' 재생"><span class="art"><img loading="lazy" decoding="async" src="'+esc(v.art)+'" alt=""><time>'+dur(v.sec)+'</time><span class="playIcon">'+ic('play')+'</span></span><strong>'+esc(v.t)+'</strong><small>'+esc(descript(k))+'</small></button>'
+const cardNotes={"67.tall":["햇볕을 따지던 강아지가","집을 둘러보다 말고","갑자기 조용해졌어요."],"68.tall":["“여기 카페 어디야?”","예약하고 싶다는 친구.","사실은 우리 집이에요."],"69.tall":["잔을 탁, 계단을 톡톡.","책장을 넘기는 소리까지","모이면 한 곡이 돼요."],"70.tall":["역 안내와 어묵 장수.","세 가지 단서를 듣고","어느 동네인지 맞혀요."],"71.tall":["경기 중계 같은 퇴근길.","거실까지 다 왔는데","서재에 뭘 두고 왔죠?"],"72.tall":["몰래 라면을 끓였는데","엄마는 어떻게 알았죠?","단서는 부엌 위 창문에!"],"73.tall":["짐도 안 푼 새집 계단에","벌써 손님이 와 있어요.","누가 먼저 왔을까요?"],"74.tall":["시장 어묵과 파도,","두 가지 미션을 깨고","집 열쇠를 찾아보세요."],"66.tall":["거실과 중동역, 테라스,","그리고 아이의 귓속말.","한 집을 여는 네 장면."],"65.trailer":["다음 주에 온다던 딸은","엄마와 통화하는 지금,","어디쯤 와 있을까요?"],"36.tall":["거실 높이와 가까운 역,","H타입 분양가까지.","세 문제를 맞혀 보세요."],"59.tall":["할머니 댁에 가는 길에","아이가 산 사과 두 알.","한 알은 누구 몫일까요?"],"60.tall":["부산 2호선 중동역에서","센텀시티역까지 가는 길.","환승 없이 네 정거장!"],"56.short-tall":["선반을 찜한 두 사람.","가위바위보까지 하더니","화분과 레코드를 나란히!"],"64.tall":["거실에서 계단을 오르면","중층이 눈앞에 펼쳐져요.","유리문 너머엔 테라스가!"],"39.tall":["이삿날 계단 위에서 찾은","스케치북을 펼쳐 보니","나무 한 그루만 하얘요."],"62.tall":["해운대시장에선 간식을,","중동역 근처에선 저녁을","준비하는 장보기 코스."],"55.short-tall":["각자 아침을 보낸 부부가","함께 걸으며 찍은 사진을","저녁 식탁에서 봅니다."],"23.tall":["할머니 댁에 온 손녀가","분홍 칫솔을 꺼냅니다.","“이거 두고 가도 돼?”"],"61.tall":["문화관에서 조깅 트랙,","아이들의 키즈파크까지","세 곳을 둘러봅니다."],"63.tall":["해운대역에 내려 구남로로","접어들어 쭉 걸어가면","길 끝은 해수욕장이에요."],"51.short-tall":["퇴근 후 펼친 스케치북.","계단 위에서 빨간색으로","나무 한 그루를 그려요."],"53.short-tall":["친구들을 집에 불렀더니","찻잔 세 개를 놓고 앉아","다음 모임까지 정해요."],"40.reel":["창가와 중층, 테라스.","한집에 있는 세 자리 중","어디서 커피를 마실까요?"],"52.ad-tall":["주말 아침, 빵을 데우고","커피를 천천히 내립니다.","약속이 없는 날이니까요."],"50.ad-tall":["늘 사진을 찍어 주던","배우자를 불러 봅니다.","“여보, 같이 찍자.”"],"57.ad-tall":["거실에서 올려다본 창이","계단을 올라 중층에 서면","어떻게 달라 보일까요?"],"58.ad-tall":["해운대의 밤을 채우던","마지막 곡이 끝나자","창밖 빗소리가 들려요."],"54.ad-tall":["계단 위에서 듣던 음악이","어느새 끝나 갑니다.","딱 한 곡만 더 들을까?"],"51.ad-tall":["이삿짐 속 스케치북에","빨간 연필로 그려 볼 건","오늘 딱 나무 한 그루."],"55.ad-tall":["두 사람의 저녁을 위해","오늘은 한 정거장 먼저","내려 집으로 걸어가요."],"56.ad-tall":["창가에 화분을 놓을까,","턴테이블을 놓을까?","짐 풀기 전 가위바위보!"],"53.ad-tall":["귤만 부탁했는데 빵까지!","집에 놀러 온 친구들과","다음 약속을 잡아요."],"35.tall":["두 집의 거실과 중층,","테라스를 차례로 보며","공간의 차이를 살펴요."],"33.tall":["거실 문 너머 테라스로,","계단을 따라 중층으로.","실제 세대를 둘러봅니다."],"34.tall":["7월 가격표를 기준으로","타입별 분양가와 함께","납부 일정을 살펴봐요."],"3.tall":["면적이 비슷한 두 집.","테라스와 화단 크기를","도면으로 비교합니다."],"4.tall":["중동역에서 내려 집까지","퇴근길에 마주칠 풍경을","천천히 둘러봅니다."],"5.tall":["집을 보러 가면 창부터","직접 열고 닫아 보세요.","무엇을 살펴봐야 할까요?"],"26.trailer":["오지 말란 엄마의 전화.","집에 간 딸이 발견한 건","반지 상자와 빨간 봉투."],"40.wide":["주방에서 커피를 들고","거실과 중층을 지나","테라스에 나가 봅니다."],"42.wide":["퇴근 후 계단을 오르면","눈앞엔 중층의 낮은 창.","어떤 책상을 놓을까요?"],"44.wide":["밝은 마루와 짙은 마루.","두 집에 드는 햇빛과","간접조명을 비교합니다."],"41.wide":["일요일 아침 손님맞이 전","현관과 주방을 거쳐","거실 창가로 가 봅니다."],"43.wide":["선 하나로 그린 창틀에","햇빛이 들어옵니다.","어느새 환해진 거실."],"35.wide":["한 집에 세 장면씩,","거실과 중층, 테라스를","두 집에서 비교합니다."],"64.wide":["거실에서 갈리는 두 길.","계단을 오르면 중층,","문을 열면 테라스예요."],"57.wide":["거실과 중층에서 번갈아","같은 창을 바라봅니다.","눈높이에 따라 달라져요."],"65.wide":["다음 주에 보자던 딸이","엄마 몰래 잡은 약속은","이번 토요일에만 세 개!"],"59.wide":["중동역에서 산 사과 둘.","할머니 댁으로 가는 길에","왜 하나는 남겨 둘까요?"],"26.wide":["엄마가 결혼한다고?","딸은 연극 초대장에서","엄마 이름을 발견해요."],"39.wide":["새집 계단 위 스케치북.","그림 속 나무 한 그루만","왜 색을 안 칠했을까요?"],"23.wide":["할머니가 내민 열쇠 둘.","손녀가 놓고 간 칫솔은","또 오겠다는 약속이에요."],"56.wide":["신혼부부의 창가 쟁탈전.","화분이냐 턴테이블이냐,","가위바위보로 정합니다."],"50.wide":["카메라 뒤에 서느라","늘 사진에 없던 배우자.","이번엔 함께 찍자고요."],"55.wide":["둘이 먹을 저녁을 위해","한 정거장 일찍 내려","동네를 걸어 집에 가요."],"51.wide":["퇴근 뒤 이삿짐을 뒤져","스케치북을 찾았어요.","빨간 나무를 그릴 차례."],"53.wide":["귤과 빵을 든 친구들.","첫 잔을 채우자마자","다음 모임부터 정해요."],"52.wide":["약속 없는 토요일 아침.","데운 빵과 커피를 들고","테라스에 나가 봅니다."],"54.wide":["계단 위에 자리를 잡고","재즈 한 곡을 듣습니다.","마지막 음이 아쉬워요."],"58.wide":["밤이 깊어 음악이 멎자","창밖 소리가 들려와요.","비가 내리는 해운대예요."],"60.wide":["중동역에서 네 정거장.","해운대역을 거쳐 가면","어느새 센텀시티역이에요."],"61.wide":["지하 1층 문화관에서","2층 조깅 트랙을 거쳐","3층 키즈파크로 가요."],"62.wide":["해운대시장 간식 한입.","저녁 장을 보러 이번에는","중동역 근처로 향합니다."],"63.wide":["해운대역에서 해변까지","구남로를 따라 걷다 보면","눈앞에 바다가 펼쳐져요."],"1.wide":["여행 마지막 날의 상상.","해운대가 우리 동네라면","월요일 아침은 어떨까요?"],"2.wide":["집에서 일하는 사람은","어떻게 퇴근할까요?","일과 쉼을 나누는 하루."],"7.wide":["엄마의 환갑상 앞에서","딸은 엄마가 좋아하던","반찬을 떠올립니다."],"9.tall":["들기름에 구운 고등어.","마지막 한 점을 두고","서로를 챙기는 연인."],"11.wide":["손님이 뜸한 골목 빵집.","빵이 갓 나오는 시간이","첫 광고의 소재가 돼요."],"17.wide":["밤마다 사무실에 들리는","물소리의 원인을 찾아","사흘의 기록을 대조해요."],"6.wide":["첫 손님을 맞는 주방.","보리밥에 열두 나물을","올려 한 상을 차립니다."],"8.tall":["커피로 점심을 때우려던","직장인이 고등어추어탕","한 그릇에 한숨 돌려요."],"10.wide":["뚝배기가 보글보글 끓고","나물에 보리밥 비비는","소리가 리듬을 만들어요."],"12.tall":["문이 쾅! 쏟아진 커피.","관리팀이 신고를 받고","문을 고쳐 다시 살펴요."],"13.wide":["건물이 재채기를 하자","관리인이 단서를 찾아","옥상까지 올라갑니다."],"14.wide":["출근길 로비와 사무실,","비 오기 전 옥상까지.","층마다 다른 아침 점검."],"15.tall":["점심 손님을 찾는 가게가","세 정거장 안을 겨냥해","광고할 메뉴를 고릅니다."],"16.wide":["빵집의 첫 손님 찾기!","영상으로 빵을 알리고","검색과 지도로 길 안내."],"18.tall":["밥상을 찍은 사진이","신문과 릴스, 블로그와","지도에서 광고로 변해요."],"19.tall":["비 오는 날 로비에서","사람들의 발길을 살펴","우산꽂이 자리를 정해요."],"20.wide":["빵집부터 말하는 건물까지","아홉 편의 광고를 보고","어울리는 장르를 골라요."],"27.tall":["한동안 비어 있던 상가.","1층에 꽃집이 문을 열자","어떤 풍경이 펼쳐질까요?"],"28.tall":["처음 자취하는 세입자가","관리실에 수도 고장을","알리고 택배도 찾아가요."],"29.tall":["면접을 하루 앞둔 손님이","미용사와 길이를 정하고","머리를 다듬습니다."],"30.tall":["앉아 일하는 직장인이","첫 상담부터 4주 차까지","자기 속도로 운동해요."],"31.tall":["선생님과 책을 읽은 뒤","아이가 책을 덮자마자","부모님께 간 완독 알림."],"32.tall":["친구 결혼식 하루 전,","단추가 떨어진 정장을","고쳐 입고 식장에 가요."],"101.tall":["현관에서 문을 열면","높은 거실 창이 보여요.","그 너머엔 나무 데크가!"],"102.tall":["긴 조리대 끝에 난 문.","세탁 공간을 지나면","수납 선반이 나와요."],"103.tall":["나무 벽 옆 계단을","한 칸씩 올라가 봐요.","맨 위 오른쪽엔 창이!"],"104.tall":["바닥을 따라 난 긴 창.","중층 천장 가장자리엔","빛이 은은하게 번져요."],"105.tall":["중층 문을 열고 들어가","둥근 벽을 돌아보면","칸칸이 나뉜 선반이!"],"106.tall":["키 큰 수납장을 지나","싱크대 앞에 서 보니","거실과 테라스가 한눈에!"],"107.tall":["거실 유리문을 지나면","모서리를 감싼 유리창.","햇살이 발끝까지 와요."],"108.tall":["침실 창가에서 돌아서서","나무 벽 안을 들여다보니","거울과 서랍이 나란히!"],"109.tall":["유리 난간을 옆에 두고","긴 나무 데크를 걷다가","열린 문을 지나 거실로!"],"110.tall":["주방 위에 보이던 창을","중층에서 다시 만나요.","아래로 주방이 보여요."],"111.tall":["환한 바닥과 짙은 마루.","두 거실을 나란히 놓고","나뭇결을 비교해 봐요."],"112.tall":["한쪽은 벽 가득 수납장,","한쪽은 기다란 조리대.","두 주방을 같이 봐요."],"113.tall":["두 계단을 올라 보니","창문 위치가 달라요.","중층의 빛은 어떨까요?"],"114.tall":["거실 앞을 가로지르는","나무 데크를 따라가면","양옆 방이 이어져요."],"115.tall":["거실을 가운데 두고","양쪽에 방이 하나씩.","식탁에선 창이 한눈에!"],"116.tall":["조리대와 소파 사이에","식탁을 놓으면 어떨까요?","주방과 거실이 한 줄로!"],"117.tall":["거실 앞에는 테라스,","반대편엔 작은 화단.","집 앞뒤를 살펴봐요."],"118.tall":["거실 옆 식탁 뒤로","주방이 길게 이어져요.","밥상까지 몇 걸음일까요?"],"119.tall":["반듯한 거실 앞 데크가","모서리에서 꺾여요.","옆으로는 화단이 쭉!"],"120.tall":["테라스와 화단 넓이를","더하면 E1타입보다","약 10㎡ 더 넓어요."],"121.tall":["주방에서 거실 창까지","시선을 옮겨 보세요.","벽을 따라 계단이 쭉!"],"122.tall":["거실 창을 등지고 보면","주방 쪽 식탁 바로 옆에","중층 계단이 보여요."],"123.tall":["거실과 침실 창이 모두","동쪽을 향하고 있어요.","두 창 앞엔 긴 데크가!"],"124.tall":["한쪽은 거실 앞 데크,","한쪽은 침실 옆 데크.","ㄱ자 양 끝을 보세요."],"125.tall":["열일곱 타입 가운데","전용면적이 가장 넓어요.","거실 양옆으로 방이 쭉!"],"126.tall":["식탁과 거실을 잇는 창,","창 앞엔 긴 테라스.","중층은 얼마나 넓을까요?"],"127.tall":["거실에서 조금 떨어진","긴 복도 끝을 보세요.","방 하나가 따로 있어요."],"128.tall":["식탁 왼쪽엔 긴 별실,","오른쪽엔 침실과 거실.","어디서 쉬고 싶으세요?"],"129.tall":["거실과 식탁이 한가운데.","창 앞 테라스를 따라","양옆 방까지 시선이 쭉!"],"130.tall":["주방과 맞닿은 거실에서","모퉁이를 한 번 돌면","안쪽에 방이 또 있어요."],"131.tall":["7월 가격표 기준 예시.","입주축하금 5% 적용과","잔금 유예는 문의하세요."],"132.tall":["“중동역 앞으로 와 봐!”","이마트와 해운대시장,","해운대 바다까지 한 곡에!"],"133.tall":["“잠깐! 따라와 봐!”","계단 위엔 중층이 떡!","문 뒤엔 테라스가 짠!"],"134.tall":["두 진행자가 주고받는","계약금과 입주축하금.","적용 조건은 전화로!"],"135.tall":["주방에서 문을 열면","창이 있는 세탁실과","선반 수납이 나와요."],"136.tall":["앵커가 전하는 입지 소식.","중동역 출구와 이마트를","한 화면에서 확인하세요."],"137.tall":["“한 번만 와 봐요!”","트로트 가수의 노래 뒤로","거실과 테라스가 펼쳐져요."],"138.tall":["마브러스 앞 역 이름은?","셋을 세기 전에 맞혀 봐요.","정답은 출구 사진에!"],"139.tall":["계단을 오르는 순간부터","중층 안쪽 숨은 수납까지","캐스터가 중계합니다."],"140.tall":["“그때 가 볼걸…”","후회하기 전 직접 보라고","상담사가 손님을 초대해요."]};
+
+function cardSummary(k){
+ const lines=cardNotes[k]||[describe(k)];
+ return '<span class="filmSummary">'+lines.map(line=>'<span>'+esc(line)+'</span>').join('')+'</span>';
 }
+function tile(k){
+ const v=cut(k),series=item(k).group==='campaign',kind=descript(k);
+ const no=series?String(campaign.indexOf(k)+1).padStart(2,'0'):'';
+ const label=series?no+'편 '+v.t+' · '+kind+' · '+dur(v.sec)+' 재생':v.t+' '+kind+' '+dur(v.sec)+' 재생';
+ return '<button type="button" class="tile'+(series?' seriesTile':'')+'" data-key="'+k+'" aria-label="'+esc(label)+'" aria-description="'+esc(cardNotes[k]?.join(' ')||describe(k))+'">'+
+  '<span class="art"><img loading="lazy" decoding="async" src="'+esc(v.art)+'" alt=""><time>'+dur(v.sec)+'</time><span class="playIcon">'+ic('play')+'</span></span>'+
+  '<span class="filmCopy"><small>'+(series?no+' <span>·</span> ':'')+esc(kind)+'</small><strong>'+esc(v.t)+'</strong>'+cardSummary(k)+'</span></button>';
+}
+const cutLabels={wide:'가로 본편',tall:'세로 본편',short:'단편 가로','short-tall':'단편 세로',ad:'광고 가로','ad-tall':'광고 세로',trailer:'세로 예고편',reel:'세 자리',spot:'15초 광고'};
 function downloadLink(k){
- const v=cut(k),label=k.endsWith('.trailer')?'세로 예고편':'쇼츠';
- const title=v.t.replace(/[\\/:*?"<>|]/g,'').trim();
- const name='하모니타워마브러스_'+title+'_'+label+'.mp4';
+ const m=item(k),v=cut(k),format=k.split('.')[1];
+ const label=format==='trailer'?cutLabels.trailer:shorts.includes(k)?'쇼츠':
+  m.group==='headline'?'메인 광고':m.group==='direct'?'직접 광고':m.group==='interior'?'실내 쇼츠':cutLabels[format]||(v.vertical?'세로':'가로');
+ const prefix=m.tower?'하모니타워마브러스':m.tag||'미래에프엠씨';
+ const name=[prefix,v.t,label].join('_').replace(/[\\/:*?"<>|]/g,'').trim()+'.mp4';
  return '<a class="shortDownload" data-short="'+esc(k)+'" href="'+esc(mediaPath(v.src))+'" download="'+esc(name)+'" aria-label="'+esc(v.t+' '+label)+' 원본 다운로드 (MP4)">'+ic('download')+'<span aria-live="polite">원본 다운로드</span></a>';
 }
 function shortCard(k){
  return '<div class="shortCard">'+tile(k)+downloadLink(k)+'</div>';
 }
-// The release feed can replace a local trailer with a cross-origin MP4.
+// A remote file needs a same-origin blob URL for the download filename to apply.
+async function fetchMP4(url,signal){
+ const response=await fetch(url,{signal});
+ if(response.status!==200)throw new Error('MP4 unavailable');
+ const type=response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+ if(type!=='video/mp4'&&type!=='application/octet-stream')throw new Error('Unexpected media type');
+ const blob=await response.blob();
+ if(await blob.slice(4,8).text()!=='ftyp')throw new Error('Invalid MP4');
+ return type==='video/mp4'?blob:blob.slice(0,blob.size,'video/mp4');
+}
 async function saveRemote(e){
  const link=e.target.closest('a.shortDownload');
  if(!link||link.origin===location.origin||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();
  if(link.hasAttribute('aria-busy'))return;
  const text=link.querySelector('span'),url=link.href,filename=link.download;
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),300000);
  link.setAttribute('aria-busy','true');
+ link.removeAttribute('title');
  text.textContent='준비 중…';
  try{
-  const response=await fetch(url,{signal:AbortSignal.timeout(120000)});
-  if(!response.ok)throw new Error('MP4 unavailable');
-  const blob=await response.blob();
-  if(!blob.size||!blob.type.startsWith('video/mp4'))throw new Error('Invalid MP4');
+  const blob=await fetchMP4(url,abort.signal);
   const save=document.createElement('a');
   save.href=URL.createObjectURL(blob);
   save.download=filename;
@@ -67,16 +84,17 @@ async function saveRemote(e){
   setTimeout(()=>URL.revokeObjectURL(save.href),60000);
   text.textContent='원본 다운로드';
  }catch{
+  link.title='파일을 가져오지 못했습니다. 다시 눌러 주세요.';
   text.textContent='다시 다운로드';
  }finally{
+  clearTimeout(timer);
   link.removeAttribute('aria-busy');
  }
 }
-$('#shelfShort').addEventListener('click',saveRemote);
+document.addEventListener('click',saveRemote);
 const shortSave=$('#shortSave');
-shortSave?.addEventListener('click',saveRemote);
 function layout(name,items){
- const shelf=$('#'+name);system[name]=items;shelf.innerHTML=items.map(name==='shelfShort'?shortCard:tile).join('');shelf.scrollLeft=0;
+ const shelf=$('#'+name);system[name]=items;shelf.innerHTML=items.map(shortCard).join('');shelf.scrollLeft=0;
  let nav=$('[data-shelf="'+name+'"]');
  nav.innerHTML='<button class="more" aria-expanded="false" aria-controls="'+name+'"></button><button class="round" aria-label="목록 왼쪽">'+ic('back')+'</button><button class="round" aria-label="목록 오른쪽">'+ic('forward')+'</button>';
  let [expand,left,right]=nav.querySelectorAll('button');
@@ -97,6 +115,53 @@ $('#shortFilter').onclick=e=>{const b=e.target.closest('button');if(b){
   const i=+b.dataset.i;filter(i);
   if(!watch.open&&(location.hash==='#campaign'||i===1))history.replaceState(history.state,'',i===1?'#campaign':'#shorts');
  }};
+const interiorData=[{"no":1,"kind":"거실","title":"현관에서 어디까지 보일까?","code":"","group":"walk","quote":"촬영 세대의 거실 공간을 둘러보세요. 구조와 마감은 호실에 따라 다릅니다."},{"no":2,"kind":"주방","title":"조리대 뒤에 또 하나의 공간","code":"","group":"walk","quote":"촬영 세대의 주방 공간을 둘러보세요. 구조와 마감은 호실에 따라 다릅니다."},{"no":3,"kind":"계단","title":"계단을 오르면 빛이 달라져요","code":"","group":"walk","quote":"촬영 세대의 계단 공간을 둘러보세요. 구조와 마감은 호실에 따라 다릅니다."},{"no":4,"kind":"중층","title":"낮은 창이 만드는 분위기","code":"","group":"walk","quote":"촬영 세대의 중층 공간을 둘러보세요. 구조와 마감은 호실에 따라 다릅니다."},{"no":5,"kind":"수납","title":"중층 벽 뒤에 숨은 수납","code":"","group":"walk","quote":"촬영 세대의 수납 공간을 둘러보세요. 구조와 마감은 호실에 따라 다릅니다."},{"no":6,"kind":"주방","title":"주방에서 거실까지 한눈에","code":"","group":"walk","quote":"촬영 세대의 주방 공간을 둘러보세요. 구조와 마감은 호실에 따라 다릅니다."},{"no":7,"kind":"테라스","title":"거실 창을 한 겹 더 열면","code":"","group":"walk","quote":"촬영 세대의 테라스 공간을 둘러보세요. 구조와 마감은 호실에 따라 다릅니다."},{"no":8,"kind":"침실","title":"침실 안쪽 문을 열어 보세요","code":"","group":"walk","quote":"촬영 세대의 침실 공간을 둘러보세요. 구조와 마감은 호실에 따라 다릅니다."},{"no":9,"kind":"테라스","title":"데크를 따라 걸어볼까요?","code":"","group":"walk","quote":"촬영 세대의 테라스 공간을 둘러보세요. 구조와 마감은 호실에 따라 다릅니다."},{"no":10,"kind":"중층","title":"아래에서 본 창, 위에서 본 거실","code":"","group":"walk","quote":"촬영 세대의 중층 공간을 둘러보세요. 구조와 마감은 호실에 따라 다릅니다."},{"no":11,"kind":"마감 비교","title":"같은 햇살, 다른 두 거실","code":"","group":"pair","quote":"밝은 목재와 짙은 목재로 마감한 두 세대를 나란히 살펴보세요."},{"no":12,"kind":"주방 비교","title":"나란히 놓고 보는 두 주방","code":"","group":"pair","quote":"밝은 목재와 짙은 목재로 마감한 두 세대를 나란히 살펴보세요."},{"no":13,"kind":"중층 비교","title":"두 계단, 서로 다른 끝","code":"","group":"pair","quote":"밝은 목재와 짙은 목재로 마감한 두 세대를 나란히 살펴보세요."},{"no":14,"kind":"타입별 구조","code":"A","title":"A타입 · 테라스의 양 끝","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":15,"kind":"타입별 구조","code":"B","title":"B타입 · 가운데가 거실인 집","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":16,"kind":"타입별 구조","code":"C","title":"C타입 · 식탁은 어디에 놓을까?","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":17,"kind":"타입별 구조","code":"D","title":"D타입 · 집 앞과 뒤, 두 바깥 공간","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":18,"kind":"타입별 구조","code":"E","title":"E타입 · 식탁 뒤로 이어지는 주방","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":19,"kind":"타입별 구조","code":"E1","title":"E1타입 · 모서리를 도는 테라스","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":20,"kind":"타입별 구조","code":"E2","title":"E2타입 · 거실 옆 화단의 크기","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":21,"kind":"타입별 구조","code":"F","title":"F타입 · 주방에서 창까지","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":22,"kind":"타입별 구조","code":"F1","title":"F1타입 · 식탁 옆에 있는 계단","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":23,"kind":"타입별 구조","code":"G","title":"G타입 · 나란히 아침을 맞는 두 창","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":24,"kind":"타입별 구조","code":"H","title":"H타입 · ㄱ자 모퉁이의 비밀","group":"plan","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":25,"kind":"펜트하우스","code":"PH1","title":"PH1타입 · 넓은 거실의 중심","group":"pent","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":26,"kind":"펜트하우스","code":"PH2","title":"PH2타입 · 펜트하우스의 중층","group":"pent","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":27,"kind":"펜트하우스","code":"PH3","title":"PH3타입 · 긴 통로 끝에는?","group":"pent","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":28,"kind":"펜트하우스","code":"PH12","title":"PH12타입 · 식탁을 중심으로","group":"pent","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":29,"kind":"펜트하우스","code":"PH13","title":"PH13타입 · 테라스 옆 자리","group":"pent","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."},{"no":30,"kind":"펜트하우스","code":"PH14","title":"PH14타입 · 거실을 지나 한 번 더","group":"pent","quote":"시행사 입체도 기준입니다. 첫 장면은 모델하우스 촬영 예시로 타입에 따라 구조와 마감이 다릅니다."}];
+const interiorRoot='https://raw.githubusercontent.com/legoschool/legoschool.github.io/703fc1b6dac62bccc29a084ce50607e4826a493a/';
+const interior=interiorData.map(row=>{
+ const id=100+row.no, file=String(row.no).padStart(2,'0');
+ movies[id]={title:row.title,quote:row.quote,group:'interior',tower:true,code:row.code,section:row.group,tag:'해운대 하모니타워마브러스',v:{
+ tall:{t:row.title,kind:row.kind,vertical:true,sec:16,src:interiorRoot+file+'.mp4',art:'gallery27/'+file+'.jpg'}
+ }};
+ return id+'.tall';
+});
+const insideTypes=[['all','전체'],['walk','실내 투어'],['pair','두 집 비교'],['plan','일반형'],['pent','펜트하우스']];
+const insideFilter=$('#insideFilter');
+function showInside(section){
+ stopPeek();
+ const rows=interior.filter(k=>section==='all'||item(k).section===section);
+ for(const b of insideFilter.children)b.setAttribute('aria-pressed',b.dataset.inside===section);
+ $('#insideNum').textContent=rows.length+'편';
+ layout('shelfInside',rows)
+}
+insideFilter.innerHTML=insideTypes.map(([id,label])=>'<button type="button" data-inside="'+id+'">'+label+'</button>').join('');
+insideFilter.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b)showInside(b.dataset.inside)
+});
+const directData=[{"id":131,"title":"계약금 3,500만 원","kind":"쇼호스트의 조건 설명","quote":"쇼호스트가 소개하는 조건은 2026년 7월 29일 가격표로 계산한 예시입니다. 현재 계약금과 입주축하금 5% 적용 여부, 잔금 납부 유예 가능 여부는 분양사무실에 확인하세요."},{"id":132,"title":"딱 10초만 보세요!","kind":"트로트 가수의 초대","quote":"중동역 2·4번 출입구 가까이에 있는 하모니타워마브러스. 트로트 가수가 노래로 초대하고, 이마트와 해운대시장, 해운대 바다를 소개합니다. 지금 직접 보러 오세요."},{"id":133,"title":"현관만 보고 갈 거야?","kind":"코믹 현장 투어","quote":"현관을 지키던 진행자가 외칩니다. “잠깐! 따라와 봐!” 계단 위로 중층이 펼쳐집니다. 문을 열면 이번엔 테라스가 기다리고 있죠. “그때 가볼걸” 하고 후회하기 전에 직접 둘러보세요."},{"id":134,"title":"계약금이 얼마라고요?","kind":"홈쇼핑 듀오","quote":"두 진행자가 주고받는 계약금과 입주축하금. 적용 조건은 전화로! 2026년 7월 29일 가격표로 계산한 예시입니다. 현재 적용 조건은 분양사무실에 문의하세요."},{"id":135,"title":"주방 뒤에 세탁실이?","kind":"인플루언서 투어","quote":"주방에서 문을 열면 창이 있는 세탁실과 선반 수납이 나와요. 구조와 마감은 호실에 따라 다릅니다."},{"id":136,"title":"중동역 앞 분양 소식","kind":"뉴스 형식 광고","quote":"앵커가 전하는 입지 소식. 중동역 출구와 이마트를 한 화면에서 확인하세요. 광고용 연출입니다."},{"id":137,"title":"한 번만 와 봐요","kind":"여성 트로트","quote":"“한 번만 와 봐요!” 트로트 가수의 노래 뒤로 거실과 테라스가 펼쳐져요. 구조와 마감은 호실에 따라 다릅니다."},{"id":138,"title":"바로 앞, 무슨 역?","kind":"퀴즈 쇼","quote":"마브러스 앞 역 이름은? 셋을 세기 전에 맞혀 봐요. 정답은 출구 사진에!"},{"id":139,"title":"계단 끝에서 역전!","kind":"스포츠 중계","quote":"계단을 오르는 순간부터 중층 안쪽 숨은 수납까지 캐스터가 중계합니다. 구조와 마감은 호실에 따라 다릅니다."},{"id":140,"title":"그때 가 볼걸!","kind":"분양 상담사의 초대","quote":"“그때 가 볼걸…” 후회하기 전 직접 보라고 상담사가 손님을 초대해요. 구조와 마감은 호실에 따라 다릅니다."}];
+
+const direct=directData.map(({id,title,kind,quote})=>{
+ const file=String(id-100);
+ movies[id]={title,quote,group:'direct',tower:true,tag:'해운대 하모니타워마브러스',v:{
+  tall:{t:title,kind,vertical:true,sec:id<134?16:12,src:interiorRoot+file+'.mp4',art:'gallery27/'+file+'.jpg'}
+ }};
+ return id+'.tall';
+});
+const spotOrder=[131,132,134,135,136,137,133,138,139,140];
+direct.sort((a,b)=>spotOrder.indexOf(parseInt(a))-spotOrder.indexOf(parseInt(b)));
+for(const k of ["1.wide","2.wide","23.tall","23.wide","55.short-tall","56.ad-tall","56.ad","56.short-tall","56.short","56.tall","56.wide","59.tall","59.wide","69.tall","74.tall"]){
+ const v=cut(k);
+ if(!v)throw new Error('Unknown cut '+k);
+ v.src=interiorRoot+k+'.mp4';
+ v.art='gallery27/'+k+'.jpg';
+}
+movies[141]={title:'해운대 중동역 앞, 평당 얼마?',quote:'2026년 7월 29일 가격표의 E1 타입 310호에 입주축하금 5%를 반영한 계약면적 기준 예시입니다. 현재 분양가와 계약금, 잔금 유예 여부는 분양사무실에서 확인하세요.',group:'headline',tower:true,tag:'해운대 하모니타워마브러스',v:{tall:{t:'해운대 중동역 앞, 평당 얼마?',kind:'메인 광고',vertical:true,sec:56,src:interiorRoot+'41.mp4',art:'gallery27/41.jpg'}}};
+cardNotes['141.tall']=['중동역에서 해운대역까지 한 정거장.','층고 4m의 거실과 중층, 노을 지는 테라스.','310호 분양가와 입주축하금 계산까지.'];
+$('#mainIntro').innerHTML=cardSummary('141.tall');
+$('#mainSave').innerHTML=downloadLink('141.tall');
+layout('shelfDirect',direct);
+$('#dramaFeature .featureText p').innerHTML=cardNotes['26.wide'].map(esc).join('<br>');
+showInside('all');
 filter(0);layout('shelfDrama',dramas);layout('shelfRoom',rooms);layout('shelfTown',town);layout('shelfBrand',brand);
 $('#dramaNum').textContent=dramas.length+'편';
 const dramaTabs=$('#dramaFilter');
@@ -156,7 +221,11 @@ document.addEventListener('scroll',stopPeek,{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{sync();if(document.hidden){stopPeek();if(!film.paused)film.pause()}else feed()});
 $('#units').addEventListener('play',()=>{stopPeek();sync()},true);$('#units').addEventListener('pause',sync,true);
 const sceneTimes={65:[[0,"엄마의 목소리"],[5.4,"커피 한 잔"],[13.75,"토요일의 약속"],[18.9,"아침 산책"],[23.15,"시장 어묵"],[27.4,"바다에서"],[31.9,"통화"],[40.7,"문 앞"],[47.35,"이번 주말"],[51.55,"테라스"]],60:[[0,'중동역'],[5,'해운대역'],[10,'센텀시티']],61:[[0,'문화관'],[5,'조깅트랙'],[10,'키즈파크']],66:[[3,'세대 투어'],[6,'입지'],[9,'테라스'],[12,'드라마']]};
-const chooseList=k=>{if(!item(k).tower)return brand;if(k.endsWith('trailer')||shorts.includes(k))return shorts;if(dramas.some(i=>item(i)===item(k)))return dramas;return (item(k).group==='tour'?rooms:town)};
+for(const k of interior){
+ const m=item(k);
+ if(m.code)sceneTimes[parseInt(k)]=[[0,'촬영 예시'],[4,'기본층'],[8,'공간 확대'],[12,'중층']];
+}
+const chooseList=k=>{if(k==='141.tall')return ['141.tall',...direct];if(item(k).group==='direct')return direct;if(item(k).group==='interior')return system.shelfInside?.includes(k)?system.shelfInside:interior;if(!item(k).tower)return brand;if(k.endsWith('trailer')||shorts.includes(k))return shorts;if(dramas.some(i=>item(i)===item(k)))return dramas;return (item(k).group==='tour'?rooms:town)};
 const selectedIndex=()=>{let i=list.indexOf(current);if(i<0)i=list.findIndex(c=>item(c)===item(current));return Math.max(0,i)};
 const nextKey=inc=>list[(selectedIndex()+inc+list.length)%list.length];
 function go(inc){
@@ -166,23 +235,64 @@ function go(inc){
 function controls(k){
  const [id,kind]=k.split('.'),m=item(k),v=cut(k);
  watch.classList.toggle('vt',v.vertical);watch.classList.toggle('main26',id==='26');
- if(shortSave)shortSave.innerHTML=shorts.includes(k)?downloadLink(k):'';
- $('#title').textContent=v.t;$('#kind').textContent=descript(k)+'  ·  '+dur(v.sec);$('#story').textContent=describe(k);
- let labels={wide:'가로 본편',tall:'세로 본편',short:'단편 가로','short-tall':'단편 세로',ad:'광고 가로','ad-tall':'광고 세로',trailer:'세로 예고편',reel:'세 자리',spot:'15초 광고'};
- if(id==='65'||id==='26')labels.wide='본편';
+ if(shortSave)shortSave.innerHTML=downloadLink(k);
+ $('#title').textContent=v.t;$('#kind').textContent=descript(k)+'  ·  '+dur(v.sec);const syn=cardNotes[k]||cardNotes[k.replace(/\.tall$/,'.wide').replace(/\.ad$/,'.ad-tall').replace(/\.short$/,'.short-tall')];
+ const lines=syn||cardNotes[k.split('.')[0]+'.tall'];
+ const detail=describe(k)||'';
+ $('#story').innerHTML=lines?'<span class="filmSummary">'+lines.map(line=>'<span>'+esc(line)+'</span>').join('')+'</span>'+((m.group==='headline'||m.group==='direct')?esc(detail.replace(lines.join(' '),'').trim()):''):esc(detail);
+ const labels=id==='65'||id==='26'?{...cutLabels,wide:'본편'}:cutLabels;
  const variants=Object.entries(m.v);
  $('#cuts').innerHTML=variants.length>1?variants.map(([j,x])=>'<button data-cut="'+id+'.'+j+'" aria-pressed="'+(j===kind)+'">'+(labels[j]||esc(x.kind))+' '+dur(x.sec)+'</button>').join(''):'';
  $('#chapters').innerHTML=kind!=='trailer'&&sceneTimes[id]?sceneTimes[id].map(([sec,s])=>'<button data-seek="'+sec+'">'+s+'</button>').join(''):'';
  let n=nextKey(1),nx=cut(n);$('#upNext').innerHTML='<img alt="" src="'+esc(nx.art)+'"><span>'+esc(nx.t)+'</span>'+ic('play');
  $('#watchCall').hidden=!m.tower;
+ const tourLink=$('#watchCall a');
+ tourLink.href=m.code?'#unit/'+m.code+'/iso':'#building';
+ tourLink.textContent=m.code?m.code+'타입 도면 보기':'세대 둘러보기';
  $('.info').scrollTop=0;$('#issue').hidden=true;$('#unmute').hidden=true;
 }
 function runPlay(){
  let id=++pending;
  film.play().catch(err=>{if(id!==pending||err.name==='AbortError'||err.name==='NotSupportedError')return;film.muted=true;$('#unmute').hidden=false;film.play().catch(()=>{})})
 }
+let recovery=null,playbackBlob='';
+function clearRecovery(){
+ recovery?.abort();
+ recovery=null;
+ if(playbackBlob)URL.revokeObjectURL(playbackBlob);
+ playbackBlob='';
+}
+function showPlaybackIssue(loading=false){
+ $('#issue span').textContent=loading?'영상을 불러오는 중입니다.':'영상을 불러오지 못했습니다.';
+ $('#issue button').hidden=loading;
+ $('#issue').hidden=false;
+}
+// Some browsers reject GitHub's octet-stream response as a video source.
+film.onerror=async()=>{
+ if(!watch.open||!film.error||!film.hasAttribute('src')||recovery)return;
+ const src=film.src,at=film.currentTime;
+ if(new URL(src).origin!=='https://raw.githubusercontent.com')return showPlaybackIssue();
+ const request=recovery=new AbortController(),timer=setTimeout(()=>request.abort(),120000);
+ showPlaybackIssue(true);
+ try{
+  const blob=await fetchMP4(src,request.signal);
+  if(recovery!==request||!watch.open)return;
+  $('#issue').hidden=true;
+  playbackBlob=URL.createObjectURL(blob);
+  film.src=playbackBlob;
+  film.load();
+  if(at>0)film.currentTime=at;
+  runPlay();
+ }catch{
+  if(recovery===request)showPlaybackIssue();
+ }finally{
+  clearTimeout(timer);
+  if(recovery===request)recovery=null;
+ }
+};
 function play(k,pool,hash=true){
  if(!cut(k))return;
+ clearRecovery();
  const stayMuted=seriesMode&&watch.open&&film.muted;
  cancelAdvance();
  if(!hash||!campaign.includes(k))seriesMode=false;
@@ -200,6 +310,7 @@ function play(k,pool,hash=true){
 }
 function closeWatch(nav=false){
  if(!watch.open)return;
+ clearRecovery();
  cancelAdvance();seriesMode=false;renderSeries();pending++;film.pause();film.removeAttribute('src');film.removeAttribute('poster');film.load();watch.close();
  if(!nav&&/^#\d/.test(location.hash)){if(viewSession&&history.state?.cinema)history.back();else history.replaceState(null,'',back||location.pathname+location.search)}
  sync();if(fromBtn?.isConnected)fromBtn.focus({preventScroll:true});current='';list=[];viewSession=false;
@@ -208,14 +319,13 @@ film.onloadedmetadata=()=>{
  if(!current||!Number.isFinite(film.duration))return;
  cut(current).sec=Math.round(film.duration);$('#kind').textContent=descript(current)+'  ·  '+dur(cut(current).sec);
 };
-film.onerror=()=>{if(watch.open&&film.hasAttribute('src'))$('#issue').hidden=false};
 $('#issue button').onclick=()=>play(current);$('#unmute').onclick=()=>{film.muted=false;$('#unmute').hidden=true;runPlay()};
 $('#upNext').onclick=()=>go(1);$('.nxt').onclick=()=>go(1);$('.prev').onclick=()=>go(-1);
 watch.oncancel=e=>{e.preventDefault();closeWatch()};$('.closer').onclick=()=>closeWatch();
 watch.addEventListener('click',e=>{
  const v=e.target.closest('[data-cut]'),chapter=e.target.closest('[data-seek]');
  if(v)play(v.dataset.cut);if(chapter){film.currentTime=+chapter.dataset.seek;runPlay()}
- if(e.target.closest('a[href="#building"]'))closeWatch(true);
+ if(e.target.closest('#watchCall a[href^="#"]'))closeWatch(true);
  if(e.target===watch){let r=watch.getBoundingClientRect();if(e.clientX<r.x||e.clientX>r.right||e.clientY<r.y||e.clientY>r.bottom)closeWatch()}
 });
 $('#brief .closer').onclick=()=>brief.close();brief.onclose=()=>sync();
@@ -238,7 +348,7 @@ view.addEventListener('touchend',e=>{
 
 
 const anchors={
- afternoon:'#top',home:'#top',showing:'#shorts',screening:'#shorts',short:'#shorts',library:'#shorts',units:'#building',types:'#building',types14:'#building',rooms:'#shelfRoom',plans14:'#building',wide:'#building',neighborhood:'#shelfTown',address:'#visit',location:'#visit',films:'#drama',dramas:'#drama',portfolio:'#agency','agency-reel':'#agency','agency-info':'#agency','drama22':'#drama','modelhouse':'#shelfRoom'
+ afternoon:'#top',home:'#top',showing:'#shorts',screening:'#shorts',short:'#shorts',library:'#shorts',units:'#units',types:'#units',types14:'#units',rooms:'#shelfRoom',plans14:'#units',wide:'#building',neighborhood:'#shelfTown',address:'#visit',location:'#visit',films:'#drama',dramas:'#drama',portfolio:'#agency','agency-reel':'#agency','agency-info':'#agency','drama22':'#drama','modelhouse':'#shelfRoom'
 };
 const legacy={jungdong:60,'haeundae-market':62,'haeundae-beach':63,amenities:61,tour:40,living:40,terrace:52,study:42};
 function route(){
@@ -270,8 +380,9 @@ async function feed(){
  const json=await r.json(),entry=json.releases?.sort((a,b)=>b.version-a.version)[0];
  if(watch.open||!entry||!Number.isSafeInteger(entry.version)||entry.version<=edition||![entry.main,entry.trailer].every(u=>/^https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\/user_3JO0mNQmIlxubqZtDYL2LqMDDvt\/[a-f0-9-]{36}\.mp4$/.test(u)))return;
  movies[26].v.wide.src=entry.main;movies[26].v.trailer.src=entry.trailer;edition=entry.version;
- const trailer=$('#shelfShort [data-short="26.trailer"]');
- if(trailer)trailer.href=mediaPath(entry.trailer);
+ for(const link of all('a[data-short="26.wide"],a[data-short="26.trailer"]')){
+  link.href=mediaPath(cut(link.dataset.short).src);
+ }
  }catch{}
 }
 const office=document.createElement('a');office.href='tel:0517530007';office.className='office';office.textContent='분양사무실 051-753-0007';office.hidden=true;view.append(office);
@@ -351,5 +462,163 @@ document.addEventListener('visibilitychange',()=>{
  if(seriesMode&&!document.hidden&&film.ended)seriesEnd();
 });
 
-route();feed();
+const releasesReady=feed();
+// Direct links to episode 26 should open the same edition as the shelf.
+if(/^#26(?:$|[/.])/.test(location.hash))releasesReady.then(route);
+else route();
 })()
+
+
+// All placements of a cut share one tally. This closure also follows new player/rail markup.
+;(() => {
+  'use strict';
+  const url = 'https://oawbzsdjkzucxlcyhgdr.supabase.co/rest/v1/rpc/mirae_votes';
+  const apiKey = 'sb_publishable_ZgTRFJinUZSekn_Uzn1REg_s7wFF_xg';
+  const selector = 'a.shortDownload[data-short]';
+  const storageKey = 'mirae.votes.visitor.v1';
+  const changeKey = 'mirae.votes.changed';
+  function visitor() {
+    try {
+      const id = localStorage.getItem(storageKey);
+      if (/^[0-9a-f]{64}$/.test(id)) return id;
+    } catch {}
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    const id = Array.from(bytes, n => n.toString(16).padStart(2, '0')).join('');
+    try { localStorage.setItem(storageKey, id); } catch {}
+    return id;
+  }
+  const client = visitor();
+  const actions = [[1, 'like', '좋아요'], [-1, 'dislike', '싫어요']];
+  const thumb = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10H3v11h4m0-11 5-8a3 3 0 0 1 3 3l-1 4h5a2.2 2.2 0 0 1 2.15 2.75l-1.8 7.5A2.3 2.3 0 0 1 17 21H7Z"/></svg>';
+  const markup = actions.map(([value, , label]) =>
+    '<button class="filmVote" type="button" data-vote="' + value + '">' + thumb +
+    '<span class="voteLabel">' + label + '</span><span class="voteCount"></span></button>'
+  ).join('') + '<button class="voteRetry" type="button" hidden></button>';
+  const empty = {like: 0, dislike: 0, mine: 0};
+  const pending = new Set(), failed = new Map();
+  let totals = null, stale = false, reading = false, sequence = Promise.resolve();
+
+  function paint(group) {
+    const key = group.dataset.film;
+    const score = totals?.[key] || empty;
+    const saving = pending.has(key);
+    group.setAttribute('aria-busy', String(saving || (!totals && reading)));
+    for (const [value, name, label] of actions) {
+      const b = group.querySelector('[data-vote="' + value + '"]');
+      const selected = score.mine === value;
+      const n = totals ? String(score[name]) : '–';
+      const text = b.querySelector('.voteCount');
+      if (text.textContent !== n) text.textContent = n;
+      b.setAttribute('aria-pressed', String(selected));
+      b.setAttribute('aria-disabled', String(saving || !totals));
+      b.setAttribute('aria-label', label + (totals ? ' ' + n + '표' : ''));
+      b.title = label + (selected ? ' 취소' : '') + (totals ? ' · ' + n + '표' : '');
+    }
+    const retry = group.querySelector('.voteRetry');
+    retry.hidden = saving || (!failed.has(key) && !stale);
+    if (!retry.hidden) {
+      retry.disabled = !failed.has(key) && reading;
+      const message = failed.has(key) ? '저장 확인 실패 · 다시 시도'
+        : reading ? '평가 불러오는 중…' : '조회 실패 · 다시 시도';
+      if (retry.textContent !== message) retry.textContent = message;
+    }
+  }
+  function repaint() { document.querySelectorAll('.filmVotes').forEach(paint); }
+
+  // Each RPC returns a full snapshot. Serialize requests so an older read cannot undo a vote.
+  function request(key = null, vote = null) {
+    if (key === null) {
+      if (reading || pending.size) return;
+      reading = true;
+    } else {
+      if (pending.has(key)) return;
+      pending.add(key);
+      failed.delete(key);
+    }
+    repaint();
+    sequence = sequence.then(async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {apikey: apiKey, 'Content-Type': 'application/json'},
+          body: JSON.stringify({p_client: client, p_film: key, p_vote: vote}),
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error('Rating service unavailable');
+        const data = await response.json();
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid tally');
+        totals = data;
+        stale = false;
+        // A timed-out write might have committed. Retrying always sets an absolute value.
+        for (const [id, wanted] of failed) {
+          if ((totals[id]?.mine ?? 0) === wanted) failed.delete(id);
+        }
+        if (key !== null) {
+          try { localStorage.setItem(changeKey, String(Date.now())); } catch {}
+        }
+      } catch {
+        if (key === null) stale = true;
+        else failed.set(key, vote);
+      } finally {
+        clearTimeout(timer);
+        if (key === null) reading = false;
+        else pending.delete(key);
+        repaint();
+      }
+    });
+  }
+
+  function click(event) {
+    const b = event.target.closest('button');
+    if (!b || b.disabled || b.getAttribute('aria-disabled') === 'true') return;
+    const key = event.currentTarget.dataset.film;
+    if (b.classList.contains('voteRetry')) {
+      if (failed.has(key)) request(key, failed.get(key));
+      else request();
+    } else {
+      const value = Number(b.dataset.vote);
+      request(key, totals[key]?.mine === value ? 0 : value);
+    }
+  }
+  function attach(link) {
+    let group = link.nextElementSibling;
+    if (!group?.classList.contains('filmVotes')) group = null;
+    if (!link.dataset.short) {
+      group?.remove();
+      return;
+    }
+    if (!group) {
+      group = document.createElement('div');
+      group.className = 'filmVotes';
+      group.setAttribute('role', 'group');
+      group.innerHTML = markup;
+      link.after(group);
+    }
+    group.dataset.film = link.dataset.short;
+    const title = (link.getAttribute('aria-label') || '영상').split(' 원본 다운로드')[0];
+    group.setAttribute('aria-label', title + ' 평가');
+    group.onclick = click;
+    paint(group);
+  }
+  const observer = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'attributes' && record.target.matches('a.shortDownload')) attach(record.target);
+      for (const node of record.addedNodes) {
+        if (node.nodeType !== 1) continue;
+        if (node.matches(selector)) attach(node);
+        node.querySelectorAll(selector).forEach(attach);
+      }
+    }
+  });
+  observer.observe(document.body, {subtree: true, childList: true, attributeFilter: ['data-short']});
+  document.querySelectorAll(selector).forEach(attach);
+  const refresh = () => { if (!document.hidden) request(); };
+  window.addEventListener('focus', refresh);
+  window.addEventListener('online', refresh);
+  window.addEventListener('storage', e => { if (e.key === changeKey) refresh(); });
+  document.addEventListener('visibilitychange', refresh);
+  setInterval(refresh, 30000);
+  request();
+})();

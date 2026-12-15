@@ -340,6 +340,9 @@ function cinema() {
     <div class="un-screen">
       <video playsinline muted controls preload="metadata" aria-label="${f.title}" poster="media/cards23/${f.id}.jpg"></video>
       <div class="un-issue" hidden>영상을 불러오지 못했습니다.${button('film',film,'다시 재생')}</div>
+      <a class="shortDownload" data-short="${f.id}.wide" download="하모니타워마브러스_${f.title}_가로 본편.mp4" aria-label="${f.title} 가로 본편 원본 다운로드 (MP4)">
+        <svg class="ico" aria-hidden="true"><use href="#download"/></svg><span aria-live="polite">원본 다운로드</span>
+      </a>
       <div class="un-strip un-cuts" role="group" aria-label="장면 바로 보기">${f.jumps.map(([t,title])=>button('seek',t,title,false,`${title} ${t}초부터 재생`)).join('')}</div>
       <div class="un-light">${button('mode','photo',`공간 사진 보기 ${go}`)}</div>
     </div>
@@ -397,6 +400,7 @@ function startVideo(time) {
     });
   });
   v.src=typeof window.mediaPath==='function'?window.mediaPath(path):path;
+  $('.un-screen .shortDownload').href=v.src;
   play(v,time);
   playbackObserver?.observe(v);
 }

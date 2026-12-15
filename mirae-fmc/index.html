@@ -9,14 +9,15 @@
 <link rel="preload" as="image" href="gallery25/hero-m.jpg" media="(max-width:740px)">
 <link rel="preload" as="font" href="gallery25/serif.ttf" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="gallery25/style.css?v=25">
-<link rel="stylesheet" href="gallery26/series.css?v=03873e3b2f">
+<link rel="stylesheet" href="gallery26/series.css?v=26-download-1">
 <script defer src="gallery25/catalog.js?v=25"></script>
 <script defer src="gallery25/units.js?v=25"></script>
 <script defer src="gallery25/agency.js?v=25"></script>
-<script defer src="gallery26/app.js?v=03873e3b2f"></script>
+<script defer src="gallery26/app.js?v=26-download-1"></script>
 </head>
 <body id="top">
 <svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4Q5 1 8 3L21 11Q22 12 21 13L8 21Q5 23 5 20Z"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 5V19M17 5V19"/></symbol>
 <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -83,7 +84,7 @@
 <dialog id="screen" aria-label="영상 재생">
 <button class="round closer" aria-label="닫기"><svg class="ico"><use href="#end"/></svg></button>
 <div class="watch"><div class="viewbox"><video id="movie" playsinline controls preload="metadata" controlslist="nodownload"></video><button id="unmute" class="primary" hidden>소리 켜기</button><div id="issue" hidden><span>영상을 불러오지 못했습니다.</span> <button>다시 재생</button></div></div>
-<aside class="info"><div class="watchHead"><span class="gold" id="kind"></span><button class="copyLink" aria-label="영상 링크 복사"><svg class="ico"><use href="#link"/></svg><span>공유</span></button></div><div id="seriesState" hidden>
+<aside class="info"><div class="watchHead"><span class="gold" id="kind"></span><button class="copyLink" aria-label="영상 링크 복사"><svg class="ico"><use href="#link"/></svg><span>공유</span></button></div><div id="shortSave"></div><div id="seriesState" hidden>
 <span id="seriesStatus" role="status" aria-live="polite"></span>
 <button id="seriesToggle" type="button"></button>
 </div><a id="seriesContact" href="tel:0517530007" hidden>분양사무실 051-753-0007</a><h2 id="title"></h2><p id="story"></p>

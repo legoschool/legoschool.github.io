@@ -45,3 +45,21 @@
  #seriesPlay{padding:8px 10px}
  #shortFilter{gap:3px}
 }
+
+/* Keep playback and original-file downloads as separate controls. */
+.shortCard{display:flex;flex-direction:column;gap:12px;flex:none;min-width:0;width:var(--size);scroll-snap-align:start}
+.rail.expanded .shortCard,.shortCard .tile{width:100%}
+.shortCard .tile{scroll-snap-align:none}
+.shortDownload{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:7px 6px;border:1px solid #e5c08b70;border-radius:8px;background:#e5c08b0d;color:#f5d8aa;font-size:14px;font-weight:600;letter-spacing:-.025em;line-height:1.35}
+.shortDownload .ico{width:17px;height:17px;flex:none}
+.shortCard .shortDownload{margin-top:auto}
+.shortDownload:hover,.shortDownload:focus-visible{color:#141613;background:var(--gold);border-color:var(--gold)}
+.shortDownload[aria-busy]{cursor:progress}
+#shortSave:empty{display:none}
+#shortSave{margin-top:12px}
+#shortSave .shortDownload{padding-inline:16px}
+@media(max-width:740px){
+ .shortCard{gap:10px}
+ .shortDownload{gap:5px;font-size:13px}
+ #shortSave{margin:6px 0}
+}

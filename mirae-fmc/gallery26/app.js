@@ -35,8 +35,48 @@ function tile(k){
  }
  return '<button type="button" class="tile" data-key="'+k+'" aria-label="'+esc(v.t)+' '+descript(k)+' '+dur(v.sec)+' 재생"><span class="art"><img loading="lazy" decoding="async" src="'+esc(v.art)+'" alt=""><time>'+dur(v.sec)+'</time><span class="playIcon">'+ic('play')+'</span></span><strong>'+esc(v.t)+'</strong><small>'+esc(descript(k))+'</small></button>'
 }
+function downloadLink(k){
+ const v=cut(k),label=k.endsWith('.trailer')?'세로 예고편':'쇼츠';
+ const title=v.t.replace(/[\\/:*?"<>|]/g,'').trim();
+ const name='하모니타워마브러스_'+title+'_'+label+'.mp4';
+ return '<a class="shortDownload" data-short="'+esc(k)+'" href="'+esc(mediaPath(v.src))+'" download="'+esc(name)+'" aria-label="'+esc(v.t+' '+label)+' 원본 다운로드 (MP4)">'+ic('download')+'<span aria-live="polite">원본 다운로드</span></a>';
+}
+function shortCard(k){
+ return '<div class="shortCard">'+tile(k)+downloadLink(k)+'</div>';
+}
+// The release feed can replace a local trailer with a cross-origin MP4.
+async function saveRemote(e){
+ const link=e.target.closest('a.shortDownload');
+ if(!link||link.origin===location.origin||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ if(link.hasAttribute('aria-busy'))return;
+ const text=link.querySelector('span'),url=link.href,filename=link.download;
+ link.setAttribute('aria-busy','true');
+ text.textContent='준비 중…';
+ try{
+  const response=await fetch(url,{signal:AbortSignal.timeout(120000)});
+  if(!response.ok)throw new Error('MP4 unavailable');
+  const blob=await response.blob();
+  if(!blob.size||!blob.type.startsWith('video/mp4'))throw new Error('Invalid MP4');
+  const save=document.createElement('a');
+  save.href=URL.createObjectURL(blob);
+  save.download=filename;
+  (watch.open?watch:document.body).append(save);
+  save.click();
+  save.remove();
+  setTimeout(()=>URL.revokeObjectURL(save.href),60000);
+  text.textContent='원본 다운로드';
+ }catch{
+  text.textContent='다시 다운로드';
+ }finally{
+  link.removeAttribute('aria-busy');
+ }
+}
+$('#shelfShort').addEventListener('click',saveRemote);
+const shortSave=$('#shortSave');
+shortSave?.addEventListener('click',saveRemote);
 function layout(name,items){
- const shelf=$('#'+name);system[name]=items;shelf.innerHTML=items.map(tile).join('');shelf.scrollLeft=0;
+ const shelf=$('#'+name);system[name]=items;shelf.innerHTML=items.map(name==='shelfShort'?shortCard:tile).join('');shelf.scrollLeft=0;
  let nav=$('[data-shelf="'+name+'"]');
  nav.innerHTML='<button class="more" aria-expanded="false" aria-controls="'+name+'"></button><button class="round" aria-label="목록 왼쪽">'+ic('back')+'</button><button class="round" aria-label="목록 오른쪽">'+ic('forward')+'</button>';
  let [expand,left,right]=nav.querySelectorAll('button');
@@ -126,6 +166,7 @@ function go(inc){
 function controls(k){
  const [id,kind]=k.split('.'),m=item(k),v=cut(k);
  watch.classList.toggle('vt',v.vertical);watch.classList.toggle('main26',id==='26');
+ if(shortSave)shortSave.innerHTML=shorts.includes(k)?downloadLink(k):'';
  $('#title').textContent=v.t;$('#kind').textContent=descript(k)+'  ·  '+dur(v.sec);$('#story').textContent=describe(k);
  let labels={wide:'가로 본편',tall:'세로 본편',short:'단편 가로','short-tall':'단편 세로',ad:'광고 가로','ad-tall':'광고 세로',trailer:'세로 예고편',reel:'세 자리',spot:'15초 광고'};
  if(id==='65'||id==='26')labels.wide='본편';
@@ -228,7 +269,9 @@ async function feed(){
  if(!r.ok)return;
  const json=await r.json(),entry=json.releases?.sort((a,b)=>b.version-a.version)[0];
  if(watch.open||!entry||!Number.isSafeInteger(entry.version)||entry.version<=edition||![entry.main,entry.trailer].every(u=>/^https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\/user_3JO0mNQmIlxubqZtDYL2LqMDDvt\/[a-f0-9-]{36}\.mp4$/.test(u)))return;
- movies[26].v.wide.src=entry.main;movies[26].v.trailer.src=entry.trailer;edition=entry.version
+ movies[26].v.wide.src=entry.main;movies[26].v.trailer.src=entry.trailer;edition=entry.version;
+ const trailer=$('#shelfShort [data-short="26.trailer"]');
+ if(trailer)trailer.href=mediaPath(entry.trailer);
  }catch{}
 }
 const office=document.createElement('a');office.href='tel:0517530007';office.className='office';office.textContent='분양사무실 051-753-0007';office.hidden=true;view.append(office);

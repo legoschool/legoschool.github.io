@@ -10,7 +10,7 @@ let edition=publicEdition,current='',list=[],back='',fromBtn=null,activeShelf=nu
 const portrait=k=>cut(k)?.vertical;
 const item=k=>movies[String(k).split('.')[0]],cut=k=>item(k)?.v[String(k).split('.')[1]];
 const key=(id,prefer)=>{let m=movies[id];if(!m)return null;return id+'.'+(m.v[prefer]?prefer:m.v.wide?'wide':Object.keys(m.v)[0])};
-const campaignData=[{"id":67,"title":"집 보러 온 댕대리","quote":"햇볕을 따지던 손님이 갑자기 조용해졌다.","kind":"반려견 코미디","sec":17},{"id":68,"title":"딱 한 팀만 받는 카페","quote":"“여기 카페 어디야? 나도 예약할래.”","kind":"채팅 드라마","sec":19},{"id":69,"title":"우리 집 비트","quote":"잔을 놓고 계단을 밟고 책을 넘기면 한 곡이 된다.","kind":"뮤직비디오","sec":18},{"id":70,"title":"어디서 들릴까요?","quote":"역 안내 방송, 어묵 장수, 그리고 마지막 힌트.","kind":"라디오 퀴즈","sec":21},{"id":71,"title":"퇴근길 결승전","quote":"거실에 도착한 순간, 서재에 두고 온 게 생각났다.","kind":"스포츠 중계","sec":18.5},{"id":72,"title":"엄마는 어떻게 알았을까?","quote":"몰래 끓인 라면. 부엌 위 창문에 단서가 있다.","kind":"추리극","sec":19.5},{"id":73,"title":"가장 먼저 이사 온 건","quote":"짐도 풀기 전, 계단 끝에 먼저 온 손님이 있다.","kind":"건축 단편","sec":20},{"id":74,"title":"해운대 한 판","quote":"어묵과 파도를 모은 갈매기. 열쇠는 어디에?","kind":"레트로 아케이드","sec":20}];
+const campaignData=[{"id":67,"title":"집 보러 온 댕대리","quote":"햇볕을 따지던 손님이 갑자기 조용해졌다.","kind":"반려견 코미디","sec":40},{"id":68,"title":"딱 한 팀만 받는 카페","quote":"“여기 카페 어디야? 나도 예약할래.”","kind":"채팅 드라마","sec":48},{"id":69,"title":"우리 집 비트","quote":"잔을 놓고 계단을 밟고 책을 넘기면 한 곡이 된다.","kind":"뮤직비디오","sec":45},{"id":70,"title":"어디서 들릴까요?","quote":"역 안내 방송, 어묵 장수, 그리고 마지막 힌트.","kind":"라디오 퀴즈","sec":49},{"id":71,"title":"퇴근길 결승전","quote":"거실에 도착한 순간, 서재에 두고 온 게 생각났다.","kind":"스포츠 중계","sec":46.5},{"id":72,"title":"엄마는 어떻게 알았을까?","quote":"몰래 끓인 라면. 부엌 위 창문에 단서가 있다.","kind":"추리극","sec":46.5},{"id":73,"title":"가장 먼저 이사 온 건","quote":"짐도 풀기 전, 계단 끝에 먼저 온 손님이 있다.","kind":"건축 단편","sec":44},{"id":74,"title":"해운대 한 판","quote":"어묵과 파도를 모은 갈매기. 열쇠는 어디에?","kind":"레트로 아케이드","sec":48}];
 const campaign=campaignData.map(({id,title,quote,kind,sec})=>{
  const url='gallery26/'+id;
  movies[id]={title,quote,group:'campaign',tower:true,tag:'해운대 하모니타워마브러스',
@@ -329,6 +329,13 @@ for(const k of ["1.wide","2.wide","23.tall","23.wide","26.trailer","26.wide","3.
  if(!v)throw new Error('Unknown cut '+k);
  v.src=interiorRoot+k+'.mp4';
  if(["1.wide","2.wide","23.tall","23.wide","55.short-tall","56.ad-tall","56.ad","56.short-tall","56.short","56.tall","56.wide","59.tall","59.wide","69.tall","74.tall"].includes(k))v.art='gallery27/'+k+'.jpg';
+}
+// 12월 17일에 30초 이상으로 늘린 쇼츠
+const longerRoot='https://raw.githubusercontent.com/legoschool/legoschool.github.io/fd258877369f74d3327726afc1e618f0160fe27e/';
+for(const [k,sec] of Object.entries({"60.tall":45,"67.tall":40,"68.tall":48,"69.tall":45,"70.tall":49,"71.tall":46,"72.tall":46,"73.tall":44,"74.tall":48,"61.tall":42,"62.tall":45,"63.tall":45,"64.tall":46,"3.tall":48,"4.tall":42,"5.tall":35,"51.short-tall":38,"53.short-tall":38,"55.short-tall":36,"56.short-tall":36,"51.ad-tall":44,"52.ad-tall":39,"54.ad-tall":40,"55.ad-tall":42,"57.ad-tall":43,"58.ad-tall":42,"65.trailer":35,"23.tall":36})){
+ const v=cut(k);
+ if(!v)throw new Error('Unknown cut '+k);
+ v.src=longerRoot+k+'.mp4';v.sec=sec;
 }
 movies[142]={title:'중동역 앞, 좋은 점 여섯 가지',quote:'해운대 하모니타워마브러스, 전화 한 통이면 안내해 드려요.',group:'headline',tower:true,tag:'해운대 하모니타워마브러스',v:{tall:{t:'중동역 앞, 좋은 점 여섯 가지',kind:'메인 광고',vertical:true,sec:55,src:interiorRoot+'42.mp4',art:'gallery27/42.jpg'}}};
 movies[141]={title:'해운대 중동역 앞, 평당 얼마?',quote:'층고 4m 거실과 중층, 테라스까지.',group:'headline',tower:true,tag:'해운대 하모니타워마브러스',v:{tall:{t:'해운대 중동역 앞, 평당 얼마?',kind:'메인 광고',vertical:true,sec:56,src:interiorRoot+'41.mp4',art:'gallery27/41.jpg?v=34'}}};

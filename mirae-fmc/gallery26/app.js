@@ -33,12 +33,13 @@ function cardSummary(k){
  const lines=cardNotes[k]||[describe(k)];
  return '<span class="filmSummary">'+lines.map(line=>'<span>'+esc(line)+'</span>').join('')+'</span>';
 }
+const likeBadge=k=>'<span class="likeBadge" data-like="'+esc(k)+'" hidden></span>';
 function tile(k){
  const v=cut(k),series=item(k).group==='campaign',kind=descript(k);
  const no=series?String(campaign.indexOf(k)+1).padStart(2,'0'):'';
  const label=series?no+'편 '+v.t+' · '+kind+' · '+dur(v.sec)+' 재생':v.t+' '+kind+' '+dur(v.sec)+' 재생';
  return '<button type="button" class="tile'+(series?' seriesTile':'')+'" data-key="'+k+'" aria-label="'+esc(label)+'" aria-description="'+esc(cardNotes[k]?.join(' ')||describe(k))+'">'+
-  '<span class="art"><img loading="lazy" decoding="async" src="'+esc(v.art)+'" alt=""><time>'+dur(v.sec)+'</time><span class="playIcon">'+ic('play')+'</span></span>'+
+  '<span class="art"><img loading="lazy" decoding="async" src="'+esc(v.art)+'" alt="" draggable="false">'+likeBadge(k)+'<time>'+dur(v.sec)+'</time><span class="playIcon">'+ic('play')+'</span></span>'+
   '<span class="filmCopy"><small>'+(series?no+' <span>·</span> ':'')+esc(kind)+'</small><strong>'+esc(v.t)+'</strong>'+cardSummary(k)+'</span></button>';
 }
 const cutLabels={wide:'가로 본편',tall:'세로 본편',short:'단편 가로','short-tall':'단편 세로',ad:'광고 가로','ad-tall':'광고 세로',trailer:'세로 예고편',reel:'세 자리',spot:'15초 광고'};
@@ -93,15 +94,189 @@ async function saveRemote(e){
 }
 document.addEventListener('click',saveRemote);
 const shortSave=$('#shortSave');
+// 목록은 끝에서 처음으로 돌아오며 옆으로 흐른다. 마우스나 손가락으로 끌 수 있다.
+const flowKey='mirae.flow.off';
+let flowOff=false;
+try{flowOff=sessionStorage.getItem(flowKey)==='1'}catch{}
+const flows=new Set();
+const pauseName=()=>flowOff?'자동 넘김 시작':'자동 넘김 정지';
+const pauseLabel=()=>ic(flowOff?'play':'pause')+'<span>'+pauseName()+'</span>';
+function flowShelf(shelf){
+ const box=document.createElement('div');
+ box.className='railBox';
+ shelf.before(box);box.append(shelf);
+ box.insertAdjacentHTML('beforeend','<button type="button" class="edge prevEdge" aria-label="이전 영상">'+ic('back')+'</button><button type="button" class="edge nextEdge" aria-label="다음 영상">'+ic('forward')+'</button><div class="railPos" aria-hidden="true"><i></i></div>');
+ const [prev,next]=box.querySelectorAll('.edge'),pos=box.querySelector('.railPos'),thumb=pos.firstChild;
+ let track,cards=[],copies='',pre=0,x=0,W=0,view=0,step=0,loop=false,raf=0,last=0,speed=0,tween=null,hover=false,visible=false,wait=0,drag=null,blockClick=0;
+ const open=()=>shelf.classList.contains('expanded');
+ const wrap=v=>loop?((v%W)+W)%W:Math.max(0,Math.min(v,Math.max(0,W-view)));
+ function paint(){
+  if(open())return;
+  track.style.transform='translate3d('+-(x+pre*step)+'px,0,0)';
+  const size=Math.max(.06,Math.min(1,view/W)),at=loop?x/W:x/Math.max(1,W-view);
+  thumb.style.width=size*100+'%';
+  thumb.style.left=Math.min(at,1)*(1-size)*100+'%';
+ }
+ // 곧 화면에 들어올 포스터를 미리 받는다.
+ let warmed=-1;
+ function warm(){
+  if(!step)return;
+  const from=Math.floor(x/step);
+  if(from===warmed)return;
+  warmed=from;
+  const count=Math.ceil(view/step)+5,nodes=track.children;
+  for(let i=-2;i<count;i++){
+   const img=nodes[from+pre+i]?.querySelector('img[loading=lazy]');
+   if(img)img.loading='eager';
+  }
+ }
+ function measure(){
+  if(!track||open())return;
+  const css=getComputedStyle(shelf),left=parseFloat(css.paddingLeft);
+  const inner=shelf.clientWidth-left*2;
+  if(inner<=0)return;
+  shelf.style.setProperty('--view',inner+'px');
+  const gap=parseFloat(getComputedStyle(track).columnGap)||0;
+  const old=step;
+  step=cards[0]?cards[0].getBoundingClientRect().width+gap:0;
+  W=step*cards.length;
+  view=inner;
+  loop=W-gap>inner+4;
+  box.classList.toggle('still',!loop);
+  // 양쪽 끝이 맞물리도록 앞뒤에 같은 카드를 덧댄다.
+  pre=loop?Math.min(cards.length,Math.ceil(left/step)):0;
+  const need=loop?Math.min(cards.length,Math.ceil((inner+left)/step)+1):0;
+  if(copies!==pre+'/'+need){
+   copies=pre+'/'+need;
+   track.querySelectorAll('.copy').forEach(c=>c.remove());
+   const twin=card=>{
+    const copy=card.cloneNode(true);
+    copy.classList.add('copy');copy.setAttribute('aria-hidden','true');
+    copy.querySelectorAll('a,button').forEach(b=>b.tabIndex=-1);
+    return copy;
+   };
+   if(pre)track.prepend(...cards.slice(-pre).map(twin));
+   track.append(...cards.slice(0,need).map(twin));
+  }
+  if(old&&old!==step)x=x/old*step;
+  x=wrap(x);warmed=-1;
+  const art=cards[0]?.querySelector('.art');
+  if(art){const r=art.getBoundingClientRect();box.style.setProperty('--mid',r.top-box.getBoundingClientRect().top+r.height/2+'px')}
+  paint();if(visible)warm();
+ }
+ const resting=()=>hover||drag||tween||performance.now()<wait||watch.open||document.hidden||!!shelf.querySelector(':focus-visible');
+ function tick(now){
+  raf=0;
+  if(!visible||open()||!W)return;
+  const dt=Math.min(50,now-last||16);last=now;
+  if(tween){
+   const t=Math.min(1,(now-tween.t)/tween.d),e=1-Math.pow(1-t,3);
+   x=wrap(tween.a+(tween.b-tween.a)*e);
+   if(t>=1)tween=null;
+  }else if(Math.abs(speed)>.02&&!drag){
+   x=wrap(x+speed*dt);speed*=Math.exp(-dt/320);
+  }else if(loop&&!flowOff&&!resting()){
+   x=wrap(x+(touch.matches?.026:.042)*dt);
+  }
+  paint();warm();
+  raf=requestAnimationFrame(tick);
+ }
+ const run=()=>{if(!raf&&visible){last=performance.now();raf=requestAnimationFrame(tick)}};
+ const rest=ms=>{wait=performance.now()+ms};
+ function move(to,d=520){speed=0;tween={a:x,b:to,t:performance.now(),d};rest(d+2600);run()}
+ function jump(dir){
+  if(!step)return;
+  const n=Math.max(1,Math.floor(view/step)-1),base=dir>0?Math.floor(x/step+.02):Math.ceil(x/step-.02);
+  let to=(base+dir*n)*step;
+  if(!loop)to=wrap(to);
+  move(to);
+ }
+ prev.onclick=()=>jump(-1);next.onclick=()=>jump(1);
+ box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+ box.addEventListener('pointerleave',()=>{hover=false});
+ shelf.addEventListener('dragstart',e=>e.preventDefault());
+ shelf.addEventListener('pointerdown',e=>{
+  if(open()||!W||e.button)return;
+  tween=null;speed=0;
+  drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,x0:x,px:e.clientX,pt:e.timeStamp,on:false};
+ });
+ shelf.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.sx;
+  if(!drag.on){
+   if(Math.abs(dx)<7)return;
+   drag.on=true;shelf.setPointerCapture(e.pointerId);shelf.classList.add('dragging');stopPeek();
+  }
+  x=wrap(drag.x0-dx);
+  const dt=e.timeStamp-drag.pt;
+  if(dt>0){speed=.6*speed+.4*(drag.px-e.clientX)/dt;drag.px=e.clientX;drag.pt=e.timeStamp}
+  paint();
+ });
+ function release(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  if(drag.on){
+   blockClick=performance.now()+350;
+   if(e.timeStamp-drag.pt>90)speed=0;
+   speed=Math.max(-3,Math.min(3,speed));
+  }else speed=0;
+  drag=null;shelf.classList.remove('dragging');rest(2600);run();
+ }
+ shelf.addEventListener('pointerup',release);shelf.addEventListener('pointercancel',release);
+ shelf.addEventListener('click',e=>{if(performance.now()<blockClick){e.preventDefault();e.stopPropagation()}},true);
+ shelf.addEventListener('wheel',e=>{
+  if(open()||!W)return;
+  const d=e.shiftKey&&!e.deltaX?e.deltaY:e.deltaX;
+  if(!d||(!e.shiftKey&&Math.abs(e.deltaX)<=Math.abs(e.deltaY)))return;
+  e.preventDefault();tween=null;speed=0;x=wrap(x+d);rest(2600);paint();
+ },{passive:false});
+ shelf.addEventListener('focusin',e=>{
+  const card=e.target.closest('.shortCard');
+  shelf.scrollLeft=0;
+  if(open()||!card||!e.target.matches(':focus-visible'))return;
+  const at=Math.max(0,cards.indexOf(card))*step;
+  if(at<x||at+step>x+view+2)move(at<x?at:Math.max(0,at-view+step),260);
+ });
+ // 아래 막대도 잡아 끌 수 있다.
+ let grab=null;
+ const slide=e=>{const r=pos.getBoundingClientRect(),w=thumb.offsetWidth;x=wrap(Math.max(0,Math.min(1,(e.clientX-r.left-grab)/Math.max(1,r.width-w)))*(loop?W-1:W-view));rest(2600);paint();warm()};
+ pos.addEventListener('pointerdown',e=>{const r=thumb.getBoundingClientRect();grab=e.clientX>=r.left&&e.clientX<=r.right?e.clientX-r.left:r.width/2;tween=null;speed=0;pos.setPointerCapture(e.pointerId);pos.classList.add('on');slide(e)});
+ pos.addEventListener('pointermove',e=>{if(grab!==null)slide(e)});
+ const drop=()=>{grab=null;pos.classList.remove('on')};
+ pos.addEventListener('pointerup',drop);pos.addEventListener('pointercancel',drop);
+ new ResizeObserver(measure).observe(shelf);
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){measure();run()}},{rootMargin:'120px'}).observe(box);
+ return {
+  fill(html){
+   shelf.innerHTML='<div class="track">'+html+'</div>';
+   track=shelf.firstChild;cards=[...track.children];
+   x=0;speed=0;tween=null;warmed=-1;copies='';
+   measure();run();
+  },
+  measure,run,
+  expanded(){if(track)track.style.transform='';measure();run()}
+ };
+}
 function layout(name,items){
- const shelf=$('#'+name);system[name]=items;shelf.innerHTML=items.map(shortCard).join('');shelf.scrollLeft=0;
- let nav=$('[data-shelf="'+name+'"]');
- nav.innerHTML='<button class="more" aria-expanded="false" aria-controls="'+name+'"></button><button class="round" aria-label="목록 왼쪽">'+ic('back')+'</button><button class="round" aria-label="목록 오른쪽">'+ic('forward')+'</button>';
- let [expand,left,right]=nav.querySelectorAll('button');
- function state(){let open=shelf.classList.contains('expanded');left.hidden=right.hidden=open;left.disabled=shelf.scrollLeft<5;right.disabled=shelf.scrollLeft+shelf.clientWidth>shelf.scrollWidth-5;expand.setAttribute('aria-expanded',open);expand.innerHTML=ic('grid')+(open?'접기':'모두 보기')}
- expand.onclick=()=>{shelf.classList.toggle('expanded');shelf.scrollLeft=0;state()};
- left.onclick=()=>shelf.scrollBy({left:-.77*shelf.clientWidth,behavior:'smooth'});right.onclick=()=>shelf.scrollBy({left:.77*shelf.clientWidth,behavior:'smooth'});
- shelf.onscroll=state;shelf.update=state;requestAnimationFrame(state)
+ const shelf=$('#'+name),nav=$('[data-shelf="'+name+'"]');system[name]=items;
+ if(!shelf.flow){shelf.flow=flowShelf(shelf);flows.add(shelf.flow)}
+ const flow=shelf.flow;
+ nav.innerHTML='<button type="button" class="flowToggle" aria-label="'+pauseName()+'">'+pauseLabel()+'</button><button type="button" class="more" aria-expanded="false" aria-controls="'+name+'"></button>';
+ const [toggle,expand]=nav.querySelectorAll('button');
+ function state(){
+  const open=shelf.classList.contains('expanded');
+  shelf.parentElement.classList.toggle('open',open);
+  toggle.hidden=open||shelf.parentElement.classList.contains('still');
+  expand.setAttribute('aria-expanded',open);expand.innerHTML=ic('grid')+(open?'접기':'모두 보기');
+ }
+ toggle.onclick=()=>{
+  flowOff=!flowOff;
+  try{sessionStorage.setItem(flowKey,flowOff?'1':'0')}catch{}
+  all('.flowToggle').forEach(b=>{b.innerHTML=pauseLabel();b.setAttribute('aria-label',pauseName())});
+ };
+ expand.onclick=()=>{shelf.classList.toggle('expanded');flow.expanded();state()};
+ flow.fill(items.map(shortCard).join(''));
+ shelf.update=()=>{flow.measure();state()};
+ state();requestAnimationFrame(shelf.update);
 }
 function filter(i){
  stopPeek();tab=i;
@@ -156,7 +331,7 @@ for(const k of ["1.wide","2.wide","23.tall","23.wide","26.trailer","26.wide","3.
  if(["1.wide","2.wide","23.tall","23.wide","55.short-tall","56.ad-tall","56.ad","56.short-tall","56.short","56.tall","56.wide","59.tall","59.wide","69.tall","74.tall"].includes(k))v.art='gallery27/'+k+'.jpg';
 }
 movies[142]={title:'중동역 앞, 좋은 점 여섯 가지',quote:'해운대 하모니타워마브러스, 전화 한 통이면 안내해 드려요.',group:'headline',tower:true,tag:'해운대 하모니타워마브러스',v:{tall:{t:'중동역 앞, 좋은 점 여섯 가지',kind:'메인 광고',vertical:true,sec:55,src:interiorRoot+'42.mp4',art:'gallery27/42.jpg'}}};
-movies[141]={title:'해운대 중동역 앞, 평당 얼마?',quote:'층고 4m 거실과 중층, 테라스까지.',group:'headline',tower:true,tag:'해운대 하모니타워마브러스',v:{tall:{t:'해운대 중동역 앞, 평당 얼마?',kind:'메인 광고',vertical:true,sec:56,src:interiorRoot+'41.mp4',art:'gallery27/41.jpg'}}};
+movies[141]={title:'해운대 중동역 앞, 평당 얼마?',quote:'층고 4m 거실과 중층, 테라스까지.',group:'headline',tower:true,tag:'해운대 하모니타워마브러스',v:{tall:{t:'해운대 중동역 앞, 평당 얼마?',kind:'메인 광고',vertical:true,sec:56,src:interiorRoot+'41.mp4',art:'gallery27/41.jpg?v=34'}}};
 cardNotes['40.spot']=['커피를 마실 창가를 찾아','거실에서 테라스로 나가','해운대 전경을 바라봐요.'];
 cardNotes['141.tall']=['중동역에서 해운대역까지 한 정거장.','층고 4m의 거실과 중층, 테라스.','입주축하금 5%, 잔금 유예 2년·3년.'];
 cardNotes['142.tall']=['중동역 2·4번 출구 앞, 벡스코 3정거장.','층고 4m, 주차 585대, 주변 병원 193곳.','입주축하금 5%와 잔금 유예 2년·3년.'];
@@ -164,6 +339,7 @@ for(const k of ['142.tall','141.tall']){
  const box=$('#main-ad [data-main="'+k+'"]');
  box.querySelector('.mainIntro').innerHTML=cardSummary(k);
  box.querySelector('.mainSave').innerHTML=downloadLink(k);
+ box.querySelector('.headlinePoster').insertAdjacentHTML('beforeend',likeBadge(k));
 }
 layout('shelfDirect',direct);
 $('#dramaFeature .featureText p').innerHTML=cardNotes['26.wide'].map(esc).join('<br>');
@@ -530,7 +706,30 @@ else route();
       if (retry.textContent !== message) retry.textContent = message;
     }
   }
-  function repaint() { document.querySelectorAll('.filmVotes').forEach(paint); }
+  const likeIcon = thumb.replace('fill="none"', 'fill="currentColor"');
+  function badge(el) {
+    const score = totals?.[el.dataset.like];
+    const n = score?.like || 0;
+    el.hidden = !n;
+    if (!n) return;
+    el.classList.toggle('mine', score.mine === 1);
+    const html = likeIcon + '<b>' + n.toLocaleString('ko-KR') + '</b>';
+    if (el.dataset.shown !== String(n)) { el.innerHTML = html; el.dataset.shown = String(n); }
+    el.setAttribute('aria-label', '좋아요 ' + n + '개');
+  }
+  function repaint() {
+    document.querySelectorAll('.filmVotes').forEach(paint);
+    document.querySelectorAll('.likeBadge').forEach(badge);
+  }
+  function guess(key, vote) {
+    const now = totals[key] || empty, next = {...now, mine: vote};
+    if (now.mine === 1) next.like--;
+    if (now.mine === -1) next.dislike--;
+    if (vote === 1) next.like++;
+    if (vote === -1) next.dislike++;
+    totals = {...totals, [key]: next};
+    return now;
+  }
 
   // Each RPC returns a full snapshot. Serialize requests so an older read cannot undo a vote.
   function request(key = null, vote = null) {
@@ -542,6 +741,7 @@ else route();
       pending.add(key);
       failed.delete(key);
     }
+    const before = key === null || !totals ? null : guess(key, vote);
     repaint();
     sequence = sequence.then(async () => {
       const controller = new AbortController();
@@ -567,7 +767,10 @@ else route();
         }
       } catch {
         if (key === null) stale = true;
-        else failed.set(key, vote);
+        else {
+          failed.set(key, vote);
+          if (before && totals) totals = {...totals, [key]: before};
+        }
       } finally {
         clearTimeout(timer);
         if (key === null) reading = false;
@@ -616,6 +819,7 @@ else route();
         if (node.nodeType !== 1) continue;
         if (node.matches(selector)) attach(node);
         node.querySelectorAll(selector).forEach(attach);
+        node.querySelectorAll('.likeBadge').forEach(badge);
       }
     }
   });

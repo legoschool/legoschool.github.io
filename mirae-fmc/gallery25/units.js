@@ -46,14 +46,17 @@ const photos = [
   '한 집은 유리창이 테라스를 감싸고, 다른 집은 거실을 따라 데크가 길게 이어집니다.'
 ];
 // 두 세대 촬영본은 도면 코드와 무관하다. 시각은 각 투어 편집본 기준.
+// 41·42·44번은 12월 17일에 새로 만든 목소리·음악 영상(interior-media 브랜치)을 쓴다.
+// 40번은 main의 cinema/f40.mp4가 새 영상과 같은 파일이다.
+const newSound = 'https://raw.githubusercontent.com/legoschool/legoschool.github.io/cf43ef8083337650f7e909f4f951b0d35ac6122a/';
 const films = [
-  {id:44, title:'밝은 마루, 짙은 마루', duration:'1:00',
+  {id:44, title:'밝은 마루, 짙은 마루', duration:'1:00', src:newSound+'44.wide.mp4',
     jumps:[[0,'두 세대'],[8,'밝은 목재'],[18,'간접조명'],[30,'짙은 목재'],[46,'테라스']]},
-  {id:41, title:'일요일의 첫 손님', duration:'0:45',
+  {id:41, title:'일요일의 첫 손님', duration:'0:45', src:newSound+'41.wide.mp4',
     jumps:[[0,'거실'],[8,'현관'],[14,'주방'],[22,'거실 창가'],[28,'테라스'],[36.5,'중층 조명']]},
   {id:40, title:'해운대를 품은 하루', duration:'1:00',
     jumps:[[0,'조망'],[3,'주방'],[11,'거실'],[19,'계단'],[26,'중층'],[35,'테라스']]},
-  {id:42, title:'계단 위 작은 서재', duration:'0:45',
+  {id:42, title:'계단 위 작은 서재', duration:'0:45', src:newSound+'42.wide.mp4',
     jumps:[[0,'퇴근길'],[4.75,'현관'],[6.83,'주방'],[12,'계단'],[20,'중층'],[26.5,'테라스']]}
 ];
 const cuts = [
@@ -385,7 +388,7 @@ const playbackObserver='IntersectionObserver' in window?new IntersectionObserver
 }, {threshold:0}):null;
 function startVideo(time) {
   const v=$('video'), item=films[film];
-  const path=`cinema/f${item.id}.mp4?v=arrival14`;
+  const path=item.src||`cinema/f${item.id}.mp4?v=arrival14`;
   v.muted=true;
   v.addEventListener('error',()=>{
     if(!v.isConnected)return;

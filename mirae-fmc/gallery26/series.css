@@ -27,7 +27,7 @@
 }
 @media(max-width:740px){
  #shortFilter{flex-wrap:wrap;gap:6px;margin-bottom:13px}
- #shortFilter button{padding:6px 12px;font-size:14px;min-height:40px}
+ #shortFilter button{padding:6px 9px;font-size:14px;min-height:40px}
  #seriesBar{padding:2px 0 13px}
  #seriesBar>div{display:grid;gap:3px}
  #seriesBar strong{font-size:16px}
@@ -37,7 +37,7 @@
  .seriesQuote{font-size:13px;margin-top:4px}
 }
 @media(max-width:490px){
- #shortFilter{display:grid;grid-template-columns:.76fr 1.43fr 1.23fr 1.21fr .92fr;gap:5px}
+ #shortFilter{display:grid;grid-template-columns:.76fr 1fr 1.43fr 1.23fr 1.21fr .92fr;gap:5px}
  #shortFilter button{padding:6px 1px;font-size:clamp(12px,3.45vw,14px);letter-spacing:-.04em}
 }
 @media(max-width:360px){
